@@ -39,14 +39,14 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
 
   const [{ mainSiteTitle, subSiteTitle }] = useState(() => {
     const rawCommercial = (
-      tenantConfig.commercialName || 'Gabi Lins · Consultoria Imobiliária'
+      tenantConfig.commercialName || 'Gabriela Lins · RE/MAX Prospera'
     ).trim();
     const [firstPart, secondPart] = rawCommercial.split('·').map((s) => s.trim());
-    const main = firstPart || tenantConfig.brokerName || 'Gabi Lins';
+    const main = firstPart || tenantConfig.brokerName || 'Gabriela Lins';
     const sub =
       tenantConfig.instagramHandle ||
       secondPart ||
-      'Consultoria Imobiliária';
+      'RE/MAX Prospera · Brasília/DF';
     return { mainSiteTitle: main, subSiteTitle: sub };
   });
 

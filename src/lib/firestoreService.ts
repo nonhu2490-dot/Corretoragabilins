@@ -121,9 +121,9 @@ function buildLaunchPayload(
 function normalizeLegacyCopy(cfg: TenantConfig): TenantConfig {
   const replaceExact = (
     value: string | undefined,
-    legacy: string,
+    legacy: string[],
     next: string | undefined,
-  ) => (value && value.trim() === legacy ? next : value);
+  ) => (value && legacy.includes(value.trim()) ? next : value);
 
   const legacyPhotos = new Set([
     '/src/assets/images/broker_gabilins_portrait_1798486332594.jpg',
@@ -138,24 +138,51 @@ function normalizeLegacyCopy(cfg: TenantConfig): TenantConfig {
       ? DEFAULT_TENANT_FALLBACK.brokerPhotoUrl
       : cfg.brokerPhotoUrl;
 
+  const isLegacySp =
+    cfg.creci?.trim() === '172083-F' ||
+    (cfg.whatsapp || '').replace(/\D/g, '') === '11989558276' ||
+    (cfg.email || '').toLowerCase().includes('glinsconsultoriaimobiliaria');
+
   return {
     ...cfg,
+    brokerName: isLegacySp ? DEFAULT_TENANT_FALLBACK.brokerName : cfg.brokerName,
+    commercialName: isLegacySp ? DEFAULT_TENANT_FALLBACK.commercialName : cfg.commercialName,
+    creci: isLegacySp ? DEFAULT_TENANT_FALLBACK.creci : cfg.creci,
+    whatsapp: isLegacySp ? DEFAULT_TENANT_FALLBACK.whatsapp : cfg.whatsapp,
+    phone: isLegacySp ? DEFAULT_TENANT_FALLBACK.phone : cfg.phone,
+    email: isLegacySp ? '' : cfg.email,
+    domain: isLegacySp || !cfg.domain ? DEFAULT_TENANT_FALLBACK.domain : cfg.domain,
+    city: isLegacySp ? DEFAULT_TENANT_FALLBACK.city : cfg.city,
+    regions: isLegacySp ? DEFAULT_TENANT_FALLBACK.regions : cfg.regions,
     brokerPhotoUrl: nextBrokerPhoto,
-    bio: replaceExact(
-      cfg.bio,
-      'Assessoria imobiliária e curadoria estratégica de lançamentos residenciais com atendimento direto, transparente e personalizado.',
-      DEFAULT_TENANT_FALLBACK.bio,
-    ),
-    heroTitle: replaceExact(
-      cfg.heroTitle,
-      'Curadoria imobiliária e lançamentos selecionados com segurança e estratégia.',
-      DEFAULT_TENANT_FALLBACK.heroTitle,
-    ),
-    heroSubtitle: replaceExact(
-      cfg.heroSubtitle,
-      'Atendimento consultivo direto com Abelardo Ferrari (@corretor.abelardoferrari). Planejamento financeiro claro, curadoria selecionada e acompanhamento completo até as chaves.',
-      DEFAULT_TENANT_FALLBACK.heroSubtitle,
-    ),
+    bio: isLegacySp
+      ? DEFAULT_TENANT_FALLBACK.bio
+      : replaceExact(
+          cfg.bio,
+          [
+            'Assessoria imobiliária e curadoria estratégica de lançamentos residenciais com atendimento direto, transparente e personalizado.',
+          ],
+          DEFAULT_TENANT_FALLBACK.bio,
+        ),
+    story: isLegacySp ? DEFAULT_TENANT_FALLBACK.story : cfg.story,
+    heroTitle: isLegacySp
+      ? DEFAULT_TENANT_FALLBACK.heroTitle
+      : replaceExact(
+          cfg.heroTitle,
+          [
+            'Curadoria imobiliária e lançamentos selecionados com segurança e estratégia.',
+          ],
+          DEFAULT_TENANT_FALLBACK.heroTitle,
+        ),
+    heroSubtitle: isLegacySp
+      ? DEFAULT_TENANT_FALLBACK.heroSubtitle
+      : replaceExact(
+          cfg.heroSubtitle,
+          [
+            'Atendimento consultivo direto com Abelardo Ferrari (@corretor.abelardoferrari). Planejamento financeiro claro, curadoria selecionada e acompanhamento completo até as chaves.',
+          ],
+          DEFAULT_TENANT_FALLBACK.heroSubtitle,
+        ),
   };
 }
 
@@ -209,8 +236,8 @@ export async function saveTenantConfig(
     const existing = await getDoc(ref);
     const sanitized: Record<string, unknown> = {
       ownerEmail: sanitizeStr(updates.ownerEmail, 200),
-      brokerName: sanitizeStr(updates.brokerName, 120) || 'Gabi Lins',
-      commercialName: sanitizeStr(updates.commercialName, 120) || 'Gabi Lins · Consultoria Imobiliária',
+      brokerName: sanitizeStr(updates.brokerName, 120) || 'Gabriela Lins',
+      commercialName: sanitizeStr(updates.commercialName, 120) || 'Gabriela Lins · RE/MAX Prospera',
       instagramHandle: sanitizeStr(updates.instagramHandle, 80),
       instagramUrl: sanitizeStr(updates.instagramUrl, 300),
       creci: sanitizeStr(updates.creci, 60),

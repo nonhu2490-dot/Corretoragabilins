@@ -73,10 +73,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
   useEffect(() => {
     updatePageSeo({
-      title: `${tenantConfig.commercialName} — São Paulo & ABC`,
+      title: `${tenantConfig.commercialName} — Samambaia Sul & Brasília/DF`,
       description:
         tenantConfig.bio ||
-        'Consultoria imobiliária em São Paulo e ABC Paulista com Gabi Lins (@gabilins.corretora · CRECI 172083-F). Busca personalizada, lançamentos e investimentos.',
+        'Corretora de imóveis em Samambaia Sul e Brasília/DF — Gabriela Lins (@gabilins.corretora · CRECI 33381/DF · RE/MAX Prospera). Parceria na venda e atendimento direto no WhatsApp.',
       imageUrl: tenantConfig.heroImageUrl || DEFAULT_HERO_SP,
     });
   }, [tenantConfig]);
@@ -185,7 +185,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const isCustomDefaultHeroTitle =
     !tenantConfig.heroTitle ||
     tenantConfig.heroTitle.trim() ===
-      'Consultoria imobiliária estratégica em São Paulo e no ABC.';
+      'Seu imóvel em Samambaia Sul e Brasília com a força RE/MAX Prospera.';
 
   return (
     <div ref={rootRef} className="bg-[var(--bg-canvas)] text-[var(--text-primary)]">
@@ -197,7 +197,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         >
           <img
             src={tenantConfig.heroImageUrl || DEFAULT_HERO_SP}
-            alt="Fachada contemporânea de alto padrão ao entardecer em São Paulo"
+            alt="Fachada contemporânea de alto padrão ao entardecer em Brasília"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover ken-burns-ambient"
           />
@@ -214,14 +214,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8 space-y-6">
               <p className="hero-stagger text-xs sm:text-sm tracking-[0.06em] text-[#e6cfa3]">
-                {tenantConfig.brokerName} · {tenantConfig.instagramHandle || '@gabilins.corretora'} · CRECI {tenantConfig.creci || '172083-F'} · São Paulo &amp; ABC
+                {tenantConfig.brokerName} · {tenantConfig.instagramHandle || '@gabilins.corretora'} · CRECI {tenantConfig.creci || '33381/DF'} · RE/MAX Prospera · Brasília/DF
               </p>
 
               {isCustomDefaultHeroTitle ? (
                 <h1 className="hero-stagger font-display text-[clamp(2.65rem,5.4vw,4.9rem)] font-medium leading-[1.02] tracking-tight headline-balance">
-                  Consultoria imobiliária{' '}
-                  <em className="italic font-normal text-[#e6cfa3]">estratégica</em>{' '}
-                  em São Paulo e no ABC.
+                  Seu imóvel em{' '}
+                  <em className="italic font-normal text-[#e6cfa3]">Brasília e Samambaia</em>{' '}
+                  com a força RE/MAX Prospera.
                 </h1>
               ) : (
                 <BlurRevealText
@@ -283,11 +283,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <div className="hidden lg:flex lg:col-span-4 justify-end hero-stagger">
               <div className="w-full max-w-xs liquid-glass-dark rounded-[1.5rem] p-6 space-y-4">
                 <div className="flex items-center justify-between text-[11px] tracking-[0.12em] uppercase text-[#e6cfa3]">
-                  <span>Mercado desde 2015</span>
-                  <span className="font-mono-num">SP · ABC</span>
+                  <span>RE/MAX Prospera</span>
+                  <span className="font-mono-num">Brasília · DF</span>
                 </div>
                 <p className="text-sm font-normal text-white/90 leading-relaxed">
-                  Busca personalizada em Pinheiros, Jardins, Morumbi e Grande ABC — com acesso inclusive a imóveis fora dos portais abertos.
+                  Parceria na venda: mais profissionais trabalhando por você em Samambaia Sul, Águas Claras, Taguatinga e em todo o DF.
                 </p>
                 <button
                   type="button"
@@ -318,7 +318,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 type="text"
                 value={searchCity}
                 onChange={(e) => setSearchCity(e.target.value)}
-                placeholder="Pinheiros, Jardins, Santo André..."
+                placeholder="Samambaia Sul, Águas Claras, Taguatinga..."
                 className="w-full px-4 py-2.5 text-sm bg-[var(--bg-surface)]/95 border border-[var(--border-hairline)] rounded-full focus:outline-none focus:border-[var(--accent-secondary)] transition-colors"
               />
             </div>
@@ -373,11 +373,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       {/* 2. Scroll-Velocity Reactive Value Ribbon */}
       <VelocityMarquee
         items={[
-          'São Paulo & ABC Paulista',
-          'Busca Personalizada & Off-Market',
-          'Investimentos Imobiliários desde 2015',
-          'CRECI 172083-F · Atendimento Direto',
-          '@gabilins.corretora',
+          'Samambaia Sul & Brasília/DF',
+          'RE/MAX Prospera · CRECI 33381/DF',
+          'Parceria na Venda',
+          'Atendimento Direto no WhatsApp',
+          'gabrielalins.remax.com.br',
         ]}
       />
 
@@ -584,7 +584,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   Nenhum imóvel publicado ainda
                 </h3>
                 <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  Acesse o Painel Administrativo para enviar fotos reais, definir condições comerciais e publicar os imóveis de Gabi Lins.
+                  Acesse o Painel Administrativo para enviar fotos reais, definir condições comerciais e publicar os imóveis de Gabriela Lins.
                 </p>
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <button
@@ -631,20 +631,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <ClipReveal className="w-full max-w-[480px] aspect-[1280/1182] rounded-[1.5rem] overflow-hidden bg-[#ebe7df] border border-[var(--border-hairline)] shadow-[0_32px_74px_-34px_rgba(28,25,23,0.36)]">
               <img
                 src={brokerPhotoSrc}
-                alt={`${tenantConfig.brokerName} — Consultora Imobiliária em São Paulo e ABC`}
+                alt={`${tenantConfig.brokerName} — Corretora de Imóveis RE/MAX Prospera em Brasília/DF`}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-center block transition-transform duration-700 hover:scale-[1.02]"
               />
             </ClipReveal>
             <p className="mt-4 text-xs text-[var(--text-secondary)]">
-              {tenantConfig.brokerName} · CRECI {tenantConfig.creci || '172083-F'} · São Paulo &amp; ABC
+              {tenantConfig.brokerName} · CRECI {tenantConfig.creci || '33381/DF'} · RE/MAX Prospera · Brasília/DF
             </p>
           </div>
 
           <div className="lg:col-span-7 flex flex-col justify-center space-y-7">
             <div className="space-y-3 border-b border-[var(--border-hairline)] pb-6">
               <div className="text-xs font-medium tracking-[0.06em] text-[var(--accent-secondary)]">
-                Consultoria Imobiliária desde 2015
+                RE/MAX Prospera · Reconhecimento Distrito Federal
               </div>
               <BlurRevealText
                 text={tenantConfig.brokerName}
@@ -673,7 +673,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </div>
 
             <blockquote className="font-display italic text-2xl sm:text-3xl text-[var(--text-primary)] leading-snug">
-              “Cada escolha imobiliária exige leitura técnica de mercado, escuta real e acompanhamento próximo até a assinatura.”
+              “Corretora de imóveis, mãe, esposa e filha — com o compromisso de unir mais profissionais trabalhando por você na hora de comprar ou vender.”
             </blockquote>
 
             {tenantConfig.story && (
@@ -687,10 +687,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <SpotlightSurface className="sm:col-span-7 p-5 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] rounded-2xl">
                 <div className="space-y-1.5">
                   <div className="font-mono-num text-xs font-semibold text-[var(--accent-secondary)]">
-                    01. Busca Personalizada &amp; Off-Market
+                    01. Parceria na Venda RE/MAX
                   </div>
                   <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                    Mapeamento sob medida em São Paulo e no ABC Paulista — inclusive imóveis discretos fora dos portais abertos.
+                    Mais profissionais da rede RE/MAX Prospera trabalhando juntos para divulgar e fechar seu imóvel com segurança e agilidade.
                   </p>
                 </div>
               </SpotlightSurface>
@@ -698,10 +698,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <SpotlightSurface className="sm:col-span-5 p-5 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] rounded-2xl">
                 <div className="space-y-1.5">
                   <div className="font-mono-num text-xs font-semibold text-[var(--accent-secondary)]">
-                    02. Venda Assistida
+                    02. Captação &amp; Avaliação no DF
                   </div>
                   <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                    Avaliação realista por m², divulgação direcionada e triagem qualificada.
+                    Captação direcionada em Samambaia Sul, Águas Claras e Taguatinga com análise realista de mercado.
                   </p>
                 </div>
               </SpotlightSurface>
@@ -709,10 +709,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <SpotlightSurface className="sm:col-span-12 p-5 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] rounded-2xl">
                 <div className="space-y-1.5">
                   <div className="font-mono-num text-xs font-semibold text-[var(--accent-secondary)]">
-                    03. Consultoria de Investimentos &amp; Patrimônio
+                    03. Compra, Novos Lançamentos &amp; Acompanhamento
                   </div>
                   <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                    Análise técnica de liquidez, rentabilidade de locação, valorização na planta e segurança documental completa.
+                    Orientação completa na escolha do imóvel, simulação de financiamento, organização documental e tranquilidade até a entrega das chaves.
                   </p>
                 </div>
               </SpotlightSurface>
@@ -809,7 +809,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               className="font-display text-3xl sm:text-5xl font-medium tracking-tight leading-[1.06]"
             />
             <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-              Conte o perfil de imóvel desejado, região de interesse em São Paulo ou ABC e disponibilidade de FGTS para receber uma seleção direcionada.
+              Conte o perfil de imóvel desejado, região de interesse em Samambaia Sul ou qualquer região do DF e disponibilidade de FGTS para receber uma seleção direcionada.
             </p>
           </div>
 

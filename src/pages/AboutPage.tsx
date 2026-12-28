@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Instagram, MapPin } from 'lucide-react';
+import { Instagram, MapPin, ArrowUpRight } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
 import { LeadForm } from '../components/LeadForm';
 import {
@@ -29,7 +29,7 @@ export const AboutPage: React.FC = () => {
       title: `Sobre ${tenantConfig.brokerName} — ${tenantConfig.commercialName}`,
       description:
         tenantConfig.bio ||
-        'Consultoria imobiliária em São Paulo e no ABC Paulista desde 2015.',
+        'Corretora de imóveis em Samambaia Sul e Brasília/DF — RE/MAX Prospera (CRECI 33381/DF).',
     });
   }, [tenantConfig]);
 
@@ -45,7 +45,7 @@ export const AboutPage: React.FC = () => {
           <ClipReveal className="w-full max-w-[480px] aspect-[1280/1182] rounded-[1.5rem] overflow-hidden bg-[#ebe7df] border border-[var(--border-hairline)] shadow-[0_24px_60px_-30px_rgba(28,25,23,0.34)]">
             <img
               src={brokerPhotoSrc}
-              alt={`${tenantConfig.brokerName} — Consultora Imobiliária em São Paulo e ABC`}
+              alt={`${tenantConfig.brokerName} — Corretora de Imóveis RE/MAX Prospera em Brasília/DF`}
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover object-center block"
             />
@@ -55,7 +55,7 @@ export const AboutPage: React.FC = () => {
         <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
           <div className="space-y-2">
             <div className="text-xs font-medium text-[var(--accent-secondary)]">
-              Perfil Profissional · Mercado desde 2015
+              Perfil Profissional · RE/MAX Prospera · Brasília/DF
             </div>
             <BlurRevealText
               as="h1"
@@ -123,7 +123,22 @@ export const AboutPage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="btn-pill-secondary px-6 py-3 text-sm font-medium"
               >
-                WhatsApp {tenantConfig.phone || '(11) 98955-8276'}
+                WhatsApp {tenantConfig.phone || '(61) 98202-9229'}
+              </a>
+            )}
+            {tenantConfig.domain && (
+              <a
+                href={
+                  tenantConfig.domain.startsWith('http')
+                    ? tenantConfig.domain
+                    : `https://${tenantConfig.domain}`
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-pill-secondary px-6 py-3 text-sm font-medium"
+              >
+                <span>{tenantConfig.domain.replace(/^https?:\/\//, '')}</span>
+                <ArrowUpRight className="w-4 h-4" />
               </a>
             )}
           </div>
@@ -137,7 +152,7 @@ export const AboutPage: React.FC = () => {
             className="font-display text-3xl font-semibold"
           />
           <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-            Envie suas dúvidas sobre compra, venda, avaliação de mercado ou investimentos imobiliários em São Paulo e no ABC Paulista.
+            Envie suas dúvidas sobre compra, venda em parceria RE/MAX, avaliação ou novos lançamentos em Samambaia Sul e em todo o Distrito Federal.
           </p>
         </div>
         <SpotlightSurface className="lg:col-span-7 p-6 sm:p-8 border border-[var(--border-hairline)] bg-[var(--bg-surface)] rounded-[var(--radius-card)]">

@@ -69,7 +69,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
         <button
           type="button"
           onClick={() => handleNav('/')}
-          aria-label={tenantConfig.commercialName || 'Gabi Lins · Consultoria Imobiliária'}
+          aria-label={tenantConfig.commercialName || 'Gabriela Lins · RE/MAX Prospera'}
           className="flex items-center shrink-0 bg-transparent hover:opacity-85 transition-opacity cursor-pointer"
         >
           <BrandLogo

@@ -120,7 +120,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
           className="font-display text-3xl sm:text-4xl font-semibold tracking-tight"
         />
         <p className="text-sm text-[var(--text-secondary)]">
-          Filtros diretos por bairro, estágio, área e investimento em São Paulo e no ABC Paulista.
+          Filtros diretos por região, estágio, área e investimento em Samambaia Sul e em todo o Distrito Federal.
         </p>
       </div>
 

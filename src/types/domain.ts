@@ -162,30 +162,30 @@ export interface AnalyticsEvent {
   createdAt?: unknown;
 }
 
-export const DEFAULT_TENANT_ID = 'gabi-lins';
+export const DEFAULT_TENANT_ID = 'gabriela-lins-df';
 
 export const DEFAULT_TENANT_FALLBACK: TenantConfig = {
   tenantId: DEFAULT_TENANT_ID,
   ownerUid: '',
-  brokerName: 'Gabi Lins',
-  commercialName: 'Gabi Lins · Consultoria Imobiliária',
+  brokerName: 'Gabriela Lins',
+  commercialName: 'Gabriela Lins · RE/MAX Prospera',
   instagramHandle: '@gabilins.corretora',
   instagramUrl: 'https://www.instagram.com/gabilins.corretora/',
-  creci: '172083-F',
-  bio: 'Consultoria imobiliária estratégica em São Paulo e no ABC Paulista desde 2015. Busca personalizada, lançamentos selecionados, assessoria para venda e análise técnica para investimentos.',
+  creci: '33381/DF',
+  bio: 'Corretora de imóveis em Samambaia Sul e Brasília/DF (CRECI 33381/DF · RE/MAX Prospera). Parceria na venda, captação de imóveis, atendimento humanizado e acompanhamento completo até as chaves.',
   story:
-    'Atuando no mercado imobiliário desde 2015 em São Paulo e no ABC Paulista (CRECI 172083-F), Gabi Lins conduz cada operação com diagnóstico financeiro, mapeamento de oportunidades inclusive fora dos portais abertos, avaliação realista de mercado e acompanhamento completo até a assinatura do contrato.',
-  whatsapp: '11989558276',
-  phone: '(11) 98955-8276',
-  email: 'glinsconsultoriaimobiliaria@gmail.com',
-  city: 'São Paulo, SP',
-  regions: 'Pinheiros, Jardins, Morumbi e ABC Paulista (Santo André, São Bernardo e São Caetano)',
-  domain: '',
+    'Corretora de imóveis, mãe, esposa e filha. Integrante da equipe RE/MAX Prospera em Brasília/DF (CRECI 33381/DF), reconhecida pelo trabalho de excelência no Distrito Federal. Atua com parceria estratégica na venda — unindo mais profissionais trabalhando por você — em Samambaia Sul e em todo o DF.',
+  whatsapp: '61982029229',
+  phone: '(61) 98202-9229',
+  email: '',
+  city: 'Brasília, DF',
+  regions: 'Samambaia Sul, Águas Claras, Taguatinga e todo o Distrito Federal · RE/MAX Prospera',
+  domain: 'gabrielalins.remax.com.br',
   logoUrl: 'brand-monogram',
   brokerPhotoUrl: '/corretora-gabi-lins.jpg',
-  heroTitle: 'Consultoria imobiliária estratégica em São Paulo e no ABC.',
+  heroTitle: 'Seu imóvel em Samambaia Sul e Brasília com a força RE/MAX Prospera.',
   heroSubtitle:
-    'Atendimento direto com Gabi Lins (@gabilins.corretora) · CRECI 172083-F. Busca personalizada, lançamentos, venda assistida e investimentos com análise técnica de mercado.',
+    'Atendimento direto com Gabriela Lins (@gabilins.corretora) · CRECI 33381/DF. Parceria na venda, novos lançamentos, compra e assessoria completa no Distrito Federal.',
   heroImageUrl: '/src/assets/images/hero_gabilins_sp_1798486332465.jpg',
   themePreset: 'minimalista_premium',
   accentColor: '#1C1917',

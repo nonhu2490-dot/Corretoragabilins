@@ -19,7 +19,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onReplayIntro }) => 
             customLogoUrl={tenantConfig.logoUrl}
             commercialName={tenantConfig.commercialName}
             showSubtitle={true}
-            subtitle="São Paulo & ABC · CRECI 172083-F"
+            subtitle="RE/MAX Prospera · Brasília/DF · CRECI 33381/DF"
             size="lg"
           />
           <p className="text-sm leading-relaxed max-w-md pt-1">
@@ -98,8 +98,25 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onReplayIntro }) => 
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             )}
+            {tenantConfig.domain && (
+              <div>
+                <a
+                  href={
+                    tenantConfig.domain.startsWith('http')
+                      ? tenantConfig.domain
+                      : `https://${tenantConfig.domain}`
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[var(--text-primary)] hover:opacity-75 transition-opacity"
+                >
+                  <span>{tenantConfig.domain.replace(/^https?:\/\//, '')}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            )}
             {tenantConfig.email && <div>E-mail: {tenantConfig.email}</div>}
-            {tenantConfig.phone && <div>Telefone: {tenantConfig.phone}</div>}
+            {tenantConfig.phone && <div>WhatsApp: {tenantConfig.phone}</div>}
           </div>
           {tenantConfig.lgpdNotice && (
             <p className="text-xs leading-relaxed pt-2 opacity-80">

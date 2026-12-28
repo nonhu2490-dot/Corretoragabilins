@@ -58,7 +58,7 @@ const JOURNEY_STEPS = [
       'Orientação para vistoria técnica e recebimento das chaves',
     ],
     image: '/src/assets/images/office_gabilins_editorial_1798486331353.jpg',
-    imageAlt: 'Sala de consultoria imobiliária de Gabi Lins em São Paulo',
+    imageAlt: 'Sala de atendimento imobiliário de Gabriela Lins em Brasília, DF',
   },
 ];
 
@@ -205,7 +205,7 @@ export const McmvJourneyAndFaq: React.FC<McmvJourneyAndFaqProps> = ({
                 <span className="font-medium">
                   {activeStep.num}. {activeStep.short}
                 </span>
-                <span className="font-mono-num opacity-80">Gabi Lins · SP &amp; ABC</span>
+                <span className="font-mono-num opacity-80">Gabriela Lins · Brasília/DF</span>
               </div>
             </ClipReveal>
           </div>

@@ -13,16 +13,16 @@ interface BrandLogoProps {
 }
 
 /**
- * Architectural transparent monogram ("GL") + editorial serif wordmark for Gabi Lins.
+ * Architectural transparent monogram ("GL") + editorial serif wordmark for Gabriela Lins.
  * Clean geometric lines with champagne bronze accent across light & dark theme presets.
  * If the broker uploads a custom logo via /admin, that image is rendered seamlessly instead.
  */
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   customLogoUrl,
-  commercialName = 'Gabi Lins',
+  commercialName = 'Gabriela Lins',
   size = 'md',
   showSubtitle = false,
-  subtitle = 'Consultoria Imobiliária',
+  subtitle = 'RE/MAX Prospera · Brasília/DF',
   className = '',
 }) => {
   const isLegacyOrDefault =
@@ -58,7 +58,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         ? 'text-[8.5px] tracking-[0.18em]'
         : 'text-[9px] tracking-[0.2em]';
 
-  const displayMain = commercialName.split('·')[0].trim() || 'Gabi Lins';
+  const displayMain = commercialName.split('·')[0].trim() || 'Gabriela Lins';
 
   return (
     <span className={`inline-flex items-center gap-2.5 select-none bg-transparent ${className}`}>

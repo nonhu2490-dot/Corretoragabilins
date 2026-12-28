@@ -57,7 +57,7 @@ export const FloatingAssistants: React.FC<FloatingAssistantsProps> = ({
     {
       id: 'welcome',
       sender: 'assistant',
-      text: `Olá! Eu sou a Clara, assistente virtual da ${tenantConfig.commercialName}. Posso tirar dúvidas simples sobre busca personalizada, investimentos, venda, FGTS ou encaminhar seu atendimento direto para o WhatsApp e Instagram da Gabi Lins.`,
+      text: `Olá! Eu sou a Clara, assistente virtual da ${tenantConfig.commercialName}. Posso tirar dúvidas sobre compra, venda, parceria RE/MAX, FGTS ou encaminhar seu atendimento direto para o WhatsApp e Instagram da Gabriela Lins.`,
       showSocialActions: true,
     },
   ]);
@@ -283,14 +283,21 @@ export const FloatingAssistants: React.FC<FloatingAssistantsProps> = ({
       q.includes('gabi') ||
       q.includes('gabriela') ||
       q.includes('lins') ||
-      q.includes('pinheiros') ||
-      q.includes('jardins') ||
-      q.includes('abc') ||
+      q.includes('remax') ||
+      q.includes('prospera') ||
+      q.includes('samambaia') ||
+      q.includes('brasília') ||
+      q.includes('brasilia') ||
+      q.includes('águas claras') ||
+      q.includes('aguas claras') ||
+      q.includes('taguatinga') ||
+      q.includes('df') ||
+      q.includes('parceria') ||
       q.includes('invest') ||
       q.includes('avalia')
     ) {
       return {
-        text: `Perfeito! Estou te encaminhando para os canais oficiais de ${tenantConfig.brokerName} (CRECI ${tenantConfig.creci || '172083-F'} · São Paulo e ABC). Escolha abaixo se prefere atendimento rápido no WhatsApp ou visitar o Instagram ${instagramHandle}:`,
+        text: `Perfeito! Estou te encaminhando para os canais oficiais de ${tenantConfig.brokerName} (CRECI ${tenantConfig.creci || '33381/DF'} · RE/MAX Prospera · Brasília/DF). Escolha abaixo se prefere atendimento rápido no WhatsApp ou visitar o Instagram ${instagramHandle}:`,
         showSocialActions: true,
       };
     }
