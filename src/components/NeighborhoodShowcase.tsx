@@ -96,12 +96,12 @@ export const NeighborhoodShowcase: React.FC<NeighborhoodShowcaseProps> = ({
             </div>
             <BlurRevealText
               text="Regiões onde o endereço define liquidez e valorização"
-              className="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.06] text-white"
+              className="font-display text-[1.95rem] sm:text-5xl font-semibold tracking-tight leading-[1.08]"
             />
           </div>
 
           {/* Interactive Rounded Pill Selector */}
-          <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-full liquid-glass-dark">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 p-1.5 rounded-2xl sm:rounded-full liquid-glass-dark max-w-full w-full sm:w-auto">
             {REGIONS.map((region) => {
               const active = region.id === activeId;
               return (
@@ -109,7 +109,7 @@ export const NeighborhoodShowcase: React.FC<NeighborhoodShowcaseProps> = ({
                   key={region.id}
                   type="button"
                   onClick={() => setActiveId(region.id)}
-                  className={`relative px-4 py-2 text-xs sm:text-sm font-medium rounded-full transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`relative px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-full transition-colors whitespace-nowrap cursor-pointer ${
                     active ? 'text-[#1c1917]' : 'text-white/75 hover:text-white'
                   }`}
                 >
@@ -145,7 +145,7 @@ export const NeighborhoodShowcase: React.FC<NeighborhoodShowcaseProps> = ({
                   <span>{current.focus}</span>
                 </div>
 
-                <h3 className="font-display text-2xl sm:text-4xl font-semibold italic leading-[1.12] text-white headline-balance">
+                <h3 className="font-display text-[1.6rem] sm:text-4xl font-semibold italic leading-[1.12] text-white headline-balance">
                   {current.headline}
                 </h3>
 
@@ -168,14 +168,14 @@ export const NeighborhoodShowcase: React.FC<NeighborhoodShowcaseProps> = ({
                 </ul>
 
                 <div className="pt-2">
-                  <MagneticButton>
+                  <MagneticButton className="w-full sm:w-auto">
                     <button
                       type="button"
                       onClick={() => onNavigateRegion(current.query)}
-                      className="btn-pill-glass px-6 py-3 text-xs sm:text-sm font-medium group"
+                      className="btn-pill-glass w-full sm:w-auto px-6 py-3 text-xs sm:text-sm font-medium group"
                     >
                       <span>Ver imóveis em {current.label}</span>
-                      <span className="btn-arrow-disc">
+                      <span className="btn-arrow-disc shrink-0">
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </span>
                     </button>
@@ -201,9 +201,9 @@ export const NeighborhoodShowcase: React.FC<NeighborhoodShowcaseProps> = ({
               />
             </AnimatePresence>
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent pointer-events-none" />
-            <div className="absolute bottom-5 left-6 right-6 flex items-center justify-between text-xs text-white/90">
-              <span className="font-display italic text-lg">{current.label}</span>
-              <span className="font-mono-num opacity-80">{current.subtitle}</span>
+            <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-6 sm:right-6 flex flex-wrap items-center justify-between gap-2 text-xs text-white/90">
+              <span className="font-display italic text-base sm:text-lg">{current.label}</span>
+              <span className="font-mono-num opacity-80 text-[11px] sm:text-xs">{current.subtitle}</span>
             </div>
           </div>
         </div>

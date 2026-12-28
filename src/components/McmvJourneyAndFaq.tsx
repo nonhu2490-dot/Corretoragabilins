@@ -96,7 +96,7 @@ export const McmvJourneyAndFaq: React.FC<McmvJourneyAndFaqProps> = ({
   return (
     <>
       {/* Interactive 4-Step Purchase Journey */}
-      <section className="reveal-section border-y border-[var(--border-hairline)] bg-[var(--bg-surface)] py-16 sm:py-24">
+      <section className="reveal-section border-y border-[var(--border-hairline)] bg-[var(--bg-surface)] py-14 sm:py-24 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[var(--border-hairline)] pb-6">
             <div className="space-y-2 max-w-2xl">
@@ -105,12 +105,12 @@ export const McmvJourneyAndFaq: React.FC<McmvJourneyAndFaqProps> = ({
               </div>
               <BlurRevealText
                 text="Do primeiro diagnóstico à entrega das chaves com clareza"
-                className="font-display text-3xl sm:text-4xl font-semibold tracking-tight"
+                className="font-display text-[1.9rem] sm:text-4xl font-semibold tracking-tight leading-[1.08]"
               />
             </div>
 
             {/* Interactive Rounded Pill Step Tabs */}
-            <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-full">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 p-1.5 bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-2xl sm:rounded-full max-w-full w-full sm:w-auto">
               {JOURNEY_STEPS.map((step, idx) => {
                 const isActive = idx === activeStepIdx;
                 return (
@@ -118,7 +118,7 @@ export const McmvJourneyAndFaq: React.FC<McmvJourneyAndFaqProps> = ({
                     key={step.num}
                     type="button"
                     onClick={() => setActiveStepIdx(idx)}
-                    className={`relative px-4 py-2 text-xs font-medium rounded-full transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`relative px-3 sm:px-4 py-2 text-xs font-medium rounded-full transition-colors whitespace-nowrap cursor-pointer ${
                       isActive
                         ? 'text-[var(--accent-contrast)]'
                         : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -179,7 +179,7 @@ export const McmvJourneyAndFaq: React.FC<McmvJourneyAndFaqProps> = ({
                 <button
                   type="button"
                   onClick={onScrollToForm}
-                  className="btn-pill-primary px-6 py-3 text-xs sm:text-sm font-medium"
+                  className="btn-pill-primary w-full sm:w-auto px-6 py-3 text-xs sm:text-sm font-medium"
                 >
                   Iniciar Minha Análise
                 </button>
@@ -201,11 +201,11 @@ export const McmvJourneyAndFaq: React.FC<McmvJourneyAndFaqProps> = ({
                 />
               </AnimatePresence>
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent pointer-events-none" />
-              <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between text-xs text-white/90">
+              <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 flex flex-wrap items-center justify-between gap-2 text-xs text-white/90">
                 <span className="font-medium">
                   {activeStep.num}. {activeStep.short}
                 </span>
-                <span className="font-mono-num opacity-80">Gabriela Lins · Brasília/DF</span>
+                <span className="font-mono-num opacity-80 text-[11px] sm:text-xs">Gabriela Lins · Brasília/DF</span>
               </div>
             </ClipReveal>
           </div>

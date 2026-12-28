@@ -144,10 +144,10 @@ export const LaunchCard: React.FC<LaunchCardProps> = ({
             <button
               type="button"
               onClick={() => onOpenDetail(launch.slug)}
-              className="btn-pill-primary flex-1 min-w-[130px] py-2.5 px-4 text-xs font-medium group"
+              className="btn-pill-primary flex-1 min-w-[115px] py-2.5 px-4 text-xs font-medium group"
             >
               <span>Ver detalhes</span>
-              <span className="btn-arrow-disc">
+              <span className="btn-arrow-disc shrink-0">
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </span>
             </button>

@@ -44,24 +44,24 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
     );
   }
 
-  const iconSize = size === 'lg' ? 46 : size === 'sm' ? 32 : 38;
+  const iconSize = size === 'lg' ? 40 : size === 'sm' ? 30 : 34;
   const titleSize =
     size === 'lg'
-      ? 'text-[1.45rem] tracking-[0.14em]'
+      ? 'text-[1.12rem] sm:text-[1.45rem] tracking-[0.09em] sm:tracking-[0.14em]'
       : size === 'sm'
-        ? 'text-[0.95rem] tracking-[0.12em]'
-        : 'text-[1.1rem] sm:text-[1.18rem] tracking-[0.14em]';
+        ? 'text-[0.9rem] sm:text-[0.95rem] tracking-[0.08em] sm:tracking-[0.12em]'
+        : 'text-[0.98rem] sm:text-[1.18rem] tracking-[0.09em] sm:tracking-[0.14em]';
   const subSize =
     size === 'lg'
-      ? 'text-[10.5px] tracking-[0.22em]'
+      ? 'text-[9.5px] sm:text-[10.5px] tracking-[0.1em] sm:tracking-[0.2em]'
       : size === 'sm'
-        ? 'text-[8.5px] tracking-[0.18em]'
-        : 'text-[9px] tracking-[0.2em]';
+        ? 'text-[8px] sm:text-[8.5px] tracking-[0.08em] sm:tracking-[0.16em]'
+        : 'text-[8.5px] sm:text-[9px] tracking-[0.1em] sm:tracking-[0.18em]';
 
   const displayMain = commercialName.split('·')[0].trim() || 'Gabriela Lins';
 
   return (
-    <span className={`inline-flex items-center gap-2.5 select-none bg-transparent ${className}`}>
+    <span className={`inline-flex items-center gap-2 sm:gap-2.5 select-none bg-transparent max-w-full min-w-0 ${className}`}>
       {/* Interlocking geometric GL architectural monogram (100% transparent SVG) */}
       <svg
         width={iconSize}
@@ -118,7 +118,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         </defs>
       </svg>
 
-      <span className="flex flex-col items-start leading-none text-left">
+      <span className="flex flex-col items-start leading-none text-left min-w-0 max-w-full">
         <span
           className={`font-display font-semibold uppercase text-[var(--text-primary)] whitespace-nowrap ${titleSize}`}
         >
@@ -126,7 +126,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         </span>
         {showSubtitle && (
           <span
-            className={`mt-1.5 font-sans font-medium uppercase text-[var(--text-secondary)] whitespace-nowrap ${subSize}`}
+            className={`mt-1.5 font-sans font-medium uppercase text-[var(--text-secondary)] whitespace-normal sm:whitespace-nowrap leading-snug break-words max-w-full ${subSize}`}
           >
             {subtitle}
           </span>

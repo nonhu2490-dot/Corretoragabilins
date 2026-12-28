@@ -39,9 +39,9 @@ export const AboutPage: React.FC = () => {
       : DEFAULT_BROKER_PORTRAIT;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div className="lg:col-span-5 flex justify-center lg:justify-start">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-14 sm:space-y-16 overflow-x-clip">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
+        <div className="lg:col-span-5 flex justify-center lg:justify-start min-w-0">
           <ClipReveal className="w-full max-w-[480px] aspect-[1280/1182] rounded-[1.5rem] overflow-hidden bg-[#ebe7df] border border-[var(--border-hairline)] shadow-[0_24px_60px_-30px_rgba(28,25,23,0.34)]">
             <img
               src={brokerPhotoSrc}
@@ -52,7 +52,7 @@ export const AboutPage: React.FC = () => {
           </ClipReveal>
         </div>
 
-        <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
+        <div className="lg:col-span-7 flex flex-col justify-center space-y-6 min-w-0">
           <div className="space-y-2">
             <div className="text-xs font-medium text-[var(--accent-secondary)]">
               Perfil Profissional · RE/MAX Prospera · Brasília/DF
@@ -100,16 +100,16 @@ export const AboutPage: React.FC = () => {
             </div>
           )}
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2">
             {tenantConfig.instagramUrl && (
-              <MagneticButton>
+              <MagneticButton className="w-full sm:w-auto">
                 <a
                   href={tenantConfig.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-pill-primary px-6 py-3 text-sm font-medium"
+                  className="btn-pill-primary w-full sm:w-auto px-6 py-3 text-sm font-medium"
                 >
-                  <Instagram className="w-4 h-4" />
+                  <Instagram className="w-4 h-4 shrink-0" />
                   <span>Acompanhar {tenantConfig.instagramHandle || '@gabilins.corretora'}</span>
                 </a>
               </MagneticButton>
@@ -121,7 +121,7 @@ export const AboutPage: React.FC = () => {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-pill-secondary px-6 py-3 text-sm font-medium"
+                className="btn-pill-secondary w-full sm:w-auto px-6 py-3 text-sm font-medium"
               >
                 WhatsApp {tenantConfig.phone || '(61) 98202-9229'}
               </a>
@@ -135,10 +135,10 @@ export const AboutPage: React.FC = () => {
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-pill-secondary px-6 py-3 text-sm font-medium"
+                className="btn-pill-secondary w-full sm:w-auto px-6 py-3 text-sm font-medium break-all"
               >
                 <span>{tenantConfig.domain.replace(/^https?:\/\//, '')}</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="w-4 h-4 shrink-0" />
               </a>
             )}
           </div>

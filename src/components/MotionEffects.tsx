@@ -301,7 +301,7 @@ export const VelocityMarquee: React.FC<VelocityMarqueeProps> = ({ items }) => {
     <div
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="border-y border-[var(--border-hairline)] bg-[var(--bg-surface)] overflow-hidden py-4 select-none"
+      className="border-y border-[var(--border-hairline)] bg-[var(--bg-surface)] w-full max-w-full overflow-hidden py-4 select-none"
     >
       <motion.div
         style={{ skewX }}

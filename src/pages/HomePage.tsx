@@ -188,9 +188,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       'Seu imóvel em Samambaia Sul e Brasília com a força RE/MAX Prospera.';
 
   return (
-    <div ref={rootRef} className="bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div ref={rootRef} className="bg-[var(--bg-canvas)] text-[var(--text-primary)] w-full max-w-full overflow-x-clip">
       {/* 1. Cinematic Twilight Editorial Hero */}
-      <section className="hero-section editorial-grain relative min-h-[92vh] flex items-end overflow-hidden bg-[#110f0e] text-white">
+      <section className="hero-section editorial-grain relative min-h-[88svh] sm:min-h-[92vh] flex items-end overflow-hidden bg-[#110f0e] text-white">
         <div
           ref={heroParallaxRef}
           className="absolute inset-0 w-full h-full will-change-transform"
@@ -210,15 +210,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#110f0e] via-black/48 to-black/26" />
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-28 pb-10 sm:pb-14 space-y-10">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 pb-8 sm:pb-14 space-y-8 sm:space-y-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-8 space-y-6">
-              <p className="hero-stagger text-xs sm:text-sm tracking-[0.06em] text-[#e6cfa3]">
+            <div className="lg:col-span-8 space-y-5 sm:space-y-6 min-w-0">
+              <p className="hero-stagger text-xs sm:text-sm tracking-[0.04em] sm:tracking-[0.06em] text-[#e6cfa3] break-words">
                 {tenantConfig.brokerName} · {tenantConfig.instagramHandle || '@gabilins.corretora'} · CRECI {tenantConfig.creci || '33381/DF'} · RE/MAX Prospera · Brasília/DF
               </p>
 
               {isCustomDefaultHeroTitle ? (
-                <h1 className="hero-stagger font-display text-[clamp(2.65rem,5.4vw,4.9rem)] font-medium leading-[1.02] tracking-tight headline-balance">
+                <h1 className="hero-stagger font-display text-[clamp(2.05rem,6.6vw,4.9rem)] font-medium leading-[1.04] tracking-tight headline-balance">
                   Seu imóvel em{' '}
                   <em className="italic font-normal text-[#e6cfa3]">Brasília e Samambaia</em>{' '}
                   com a força RE/MAX Prospera.
@@ -229,7 +229,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   immediate
                   delayOffset={0.12}
                   text={tenantConfig.heroTitle || ''}
-                  className="font-display text-[clamp(2.55rem,5vw,4.5rem)] font-medium leading-[1.04] tracking-tight"
+                  className="font-display text-[clamp(1.95rem,5.8vw,4.5rem)] font-medium leading-[1.05] tracking-tight"
                 />
               )}
 
@@ -237,22 +237,22 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 {tenantConfig.heroSubtitle}
               </p>
 
-              <div className="hero-stagger flex flex-wrap items-center gap-3.5 pt-1">
-                <MagneticButton>
+              <div className="hero-stagger flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
+                <MagneticButton className="w-full sm:w-auto">
                   <button
                     type="button"
                     onClick={() => onNavigate('/lancamentos')}
-                    className="btn-pill-accent px-7 py-3.5 text-sm font-medium group"
+                    className="btn-pill-accent w-full sm:w-auto px-6 sm:px-7 py-3.5 text-sm font-medium group"
                   >
                     <span>Explorar Portfólio</span>
-                    <span className="btn-arrow-disc">
+                    <span className="btn-arrow-disc shrink-0">
                       <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </button>
                 </MagneticButton>
 
                 {hasWa && (
-                  <MagneticButton strength={0.18}>
+                  <MagneticButton strength={0.18} className="w-full sm:w-auto">
                     <a
                       href={`https://wa.me/55${cleanWa}?text=${encodeURIComponent(
                         `Olá ${tenantConfig.brokerName}! Vi o site e gostaria de uma consultoria imobiliária.`,
@@ -267,10 +267,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                           'hero_cta',
                         )
                       }
-                      className="btn-pill-glass px-6 py-3.5 text-sm font-medium group"
+                      className="btn-pill-glass w-full sm:w-auto px-6 py-3.5 text-sm font-medium group"
                     >
                       <span>WhatsApp Direto</span>
-                      <span className="btn-arrow-disc">
+                      <span className="btn-arrow-disc shrink-0">
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </span>
                     </a>
@@ -390,13 +390,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </div>
             <BlurRevealText
               text="Oportunidades escolhidas para morar ou investir"
-              className="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.06]"
+              className="font-display text-[1.95rem] sm:text-5xl font-semibold tracking-tight leading-[1.08]"
             />
           </div>
           <button
             type="button"
             onClick={() => onNavigate('/lancamentos')}
-            className="btn-pill-secondary px-5 py-2.5 text-xs sm:text-sm font-medium group shrink-0"
+            className="btn-pill-secondary w-full sm:w-auto px-5 py-2.5 text-xs sm:text-sm font-medium group shrink-0"
           >
             <span>Ver catálogo completo</span>
             <span className="btn-arrow-disc">
@@ -454,7 +454,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     </div>
                   </div>
 
-                  <div className="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between gap-6">
+                  <div className="lg:col-span-5 p-5 sm:p-10 flex flex-col justify-between gap-6 min-w-0">
                     <div className="space-y-4">
                       <div className="text-xs text-[var(--text-secondary)] flex flex-wrap items-center gap-2">
                         <span className="text-[var(--accent-secondary)] font-medium">Destaque</span>
@@ -648,7 +648,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </div>
               <BlurRevealText
                 text={tenantConfig.brokerName}
-                className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.02]"
+                className="font-display text-[2.2rem] sm:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.04]"
               />
               <div className="text-sm text-[var(--text-secondary)] flex flex-wrap items-center gap-2">
                 <span className="font-medium text-[var(--text-primary)]">
@@ -672,7 +672,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </div>
             </div>
 
-            <blockquote className="font-display italic text-2xl sm:text-3xl text-[var(--text-primary)] leading-snug">
+            <blockquote className="font-display italic text-[1.45rem] sm:text-3xl text-[var(--text-primary)] leading-snug">
               “Corretora de imóveis, mãe, esposa e filha — com o compromisso de unir mais profissionais trabalhando por você na hora de comprar ou vender.”
             </blockquote>
 
@@ -718,15 +718,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </SpotlightSurface>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <MagneticButton>
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2">
+              <MagneticButton className="w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={scrollToForm}
-                  className="btn-pill-primary px-7 py-3 text-sm font-medium group"
+                  className="btn-pill-primary w-full sm:w-auto px-7 py-3 text-sm font-medium group"
                 >
                   <span>Agendar Consultoria</span>
-                  <span className="btn-arrow-disc">
+                  <span className="btn-arrow-disc shrink-0">
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </button>
@@ -735,7 +735,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <button
                 type="button"
                 onClick={() => onNavigate('/sobre')}
-                className="btn-pill-secondary px-6 py-3 text-sm font-medium"
+                className="btn-pill-secondary w-full sm:w-auto px-6 py-3 text-sm font-medium"
               >
                 Conhecer Trajetória
               </button>
@@ -745,9 +745,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   href={tenantConfig.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-pill-secondary px-5 py-3 text-sm font-medium"
+                  className="btn-pill-secondary w-full sm:w-auto px-5 py-3 text-sm font-medium"
                 >
-                  <Instagram className="w-4 h-4" />
+                  <Instagram className="w-4 h-4 shrink-0" />
                   <span>{tenantConfig.instagramHandle || '@gabilins.corretora'}</span>
                 </a>
               )}
@@ -806,14 +806,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </div>
             <BlurRevealText
               text="Solicite sua simulação ou busca sob medida"
-              className="font-display text-3xl sm:text-5xl font-medium tracking-tight leading-[1.06]"
+              className="font-display text-[1.95rem] sm:text-5xl font-medium tracking-tight leading-[1.08]"
             />
             <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
               Conte o perfil de imóvel desejado, região de interesse em Samambaia Sul ou qualquer região do DF e disponibilidade de FGTS para receber uma seleção direcionada.
             </p>
           </div>
 
-          <SpotlightSurface className="lg:col-span-7 p-7 sm:p-9 border border-[var(--border-hairline)] bg-[var(--bg-surface)] rounded-[1.5rem] shadow-[0_24px_60px_-34px_rgba(28,25,23,0.18)]">
+          <SpotlightSurface className="lg:col-span-7 p-5 sm:p-9 border border-[var(--border-hairline)] bg-[var(--bg-surface)] rounded-[1.5rem] shadow-[0_24px_60px_-34px_rgba(28,25,23,0.18)] min-w-0">
             <LeadForm
               key={`${prefillIncome}-${prefillFgts}-${prefillNote}`}
               defaultIncome={prefillIncome}

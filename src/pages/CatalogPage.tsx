@@ -108,7 +108,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-8 sm:space-y-10 overflow-x-clip">
       <div className="space-y-2 border-b border-[var(--border-hairline)] pb-6">
         <div className="text-xs font-medium text-[var(--accent-secondary)]">
           Portfólio Imobiliário

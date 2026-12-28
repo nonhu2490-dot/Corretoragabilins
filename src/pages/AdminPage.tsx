@@ -842,7 +842,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   ];
 
   return (
-    <div className="min-h-[85vh] max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <div className="min-h-[85vh] max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 overflow-x-clip">
       {/* Sidebar */}
       <aside className="lg:col-span-3 space-y-6">
         <div className="p-5 border border-[var(--border-hairline)] bg-[var(--bg-surface)] rounded-[var(--radius-card)] space-y-4">
@@ -1573,7 +1573,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
               className="p-6 border border-[var(--border-hairline)] bg-[var(--bg-surface)] rounded-[var(--radius-card)] space-y-5"
             >
               <div className="flex flex-wrap items-end gap-4">
-                <div className="flex-1 min-w-[220px]">
+                <div className="w-full sm:flex-1 sm:min-w-[220px]">
                   <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
                     Lançamento Base
                   </label>
@@ -1804,7 +1804,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                 value={leadSearch}
                 onChange={(e) => setLeadSearch(e.target.value)}
                 placeholder="Buscar por nome, telefone ou lançamento..."
-                className="flex-1 min-w-[220px] px-3.5 py-2 text-sm bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-[var(--radius-btn)]"
+                className="w-full sm:flex-1 sm:min-w-[220px] px-3.5 py-2 text-sm bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-[var(--radius-btn)]"
               />
               <select
                 value={leadFilterStatus}

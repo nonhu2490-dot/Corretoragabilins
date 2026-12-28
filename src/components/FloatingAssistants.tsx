@@ -349,7 +349,7 @@ export const FloatingAssistants: React.FC<FloatingAssistantsProps> = ({
           <div
             role="dialog"
             aria-label="Atendimento rápido com a assistente virtual Clara"
-            className="w-[min(calc(100vw-2rem),365px)] rounded-[var(--radius-card)] liquid-glass-light text-[var(--text-primary)] overflow-hidden flex flex-col"
+            className="w-[min(calc(100vw-1.5rem),365px)] max-h-[min(78vh,540px)] rounded-[var(--radius-card)] liquid-glass-light text-[var(--text-primary)] overflow-hidden flex flex-col"
           >
             {/* Header */}
             <div className="px-4 py-3 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] flex items-center justify-between gap-3">

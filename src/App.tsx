@@ -79,13 +79,13 @@ function AppShell() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       {showIntro && (
         <CinematicIntro key={introKey} onComplete={() => setShowIntro(false)} />
       )}
       <ScrollProgressLine />
       <Navbar currentPath={pathname} onNavigate={navigate} />
-      <div className="flex-1">{pageView}</div>
+      <div className="flex-1 min-w-0 w-full">{pageView}</div>
       <Footer
         onNavigate={navigate}
         onReplayIntro={() => {

@@ -767,7 +767,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
           />
 
           <h1
-            className="relative font-['Cormorant_Garamond',serif] text-[clamp(2.55rem,7vw,5.85rem)] font-semibold tracking-tight leading-[1.06] headline-balance flex flex-wrap items-baseline justify-center gap-x-[0.28em]"
+            className="relative font-['Cormorant_Garamond',serif] text-[clamp(2rem,7.2vw,5.85rem)] font-semibold tracking-tight leading-[1.06] headline-balance flex flex-wrap items-baseline justify-center gap-x-[0.28em]"
           >
             {titleWords.map((word, wIdx) => (
               <span key={`${wIdx}-${word}`} className="inline-block whitespace-nowrap">
@@ -795,7 +795,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
         {/* Hairline horizon accent & unboxed site subtitle */}
         <div className="intro-divider w-48 sm:w-80 h-px mt-3 sm:mt-4 bg-gradient-to-r from-transparent via-[#e5be73]/75 to-transparent" />
 
-        <p className="intro-subtitle mt-3 sm:mt-4 font-display text-sm sm:text-lg tracking-[0.18em] text-[#e7dcc7]/90 font-normal">
+        <p className="intro-subtitle mt-3 sm:mt-4 font-display text-xs sm:text-lg tracking-[0.1em] sm:tracking-[0.18em] text-[#e7dcc7]/90 font-normal break-words max-w-full px-2">
           {subSiteTitle}
         </p>
       </div>

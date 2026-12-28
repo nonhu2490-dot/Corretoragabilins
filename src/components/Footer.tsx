@@ -12,9 +12,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onReplayIntro }) => 
   const { tenantConfig } = useAppContext();
 
   return (
-    <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]">
+    <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] w-full max-w-full overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
-        <div className="md:col-span-5 space-y-3">
+        <div className="md:col-span-5 space-y-3 min-w-0">
           <BrandLogo
             customLogoUrl={tenantConfig.logoUrl}
             commercialName={tenantConfig.commercialName}
@@ -40,7 +40,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onReplayIntro }) => 
           </div>
         </div>
 
-        <div className="md:col-span-3 space-y-2.5 text-sm">
+        <div className="md:col-span-3 space-y-2.5 text-sm min-w-0">
           <div className="font-medium text-[var(--text-primary)]">Navegação</div>
           <div className="flex flex-col items-start gap-1.5">
             <button
@@ -83,7 +83,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onReplayIntro }) => 
           </div>
         </div>
 
-        <div className="md:col-span-4 space-y-2.5 text-sm">
+        <div className="md:col-span-4 space-y-2.5 text-sm min-w-0">
           <div className="font-medium text-[var(--text-primary)]">Canais Oficiais</div>
           <div className="space-y-1.5">
             {tenantConfig.instagramUrl && (
@@ -108,14 +108,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onReplayIntro }) => 
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[var(--text-primary)] hover:opacity-75 transition-opacity"
+                  className="inline-flex items-center gap-1.5 text-[var(--text-primary)] hover:opacity-75 transition-opacity break-all max-w-full"
                 >
                   <span>{tenantConfig.domain.replace(/^https?:\/\//, '')}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
                 </a>
               </div>
             )}
-            {tenantConfig.email && <div>E-mail: {tenantConfig.email}</div>}
+            {tenantConfig.email && <div className="break-all">E-mail: {tenantConfig.email}</div>}
             {tenantConfig.phone && <div>WhatsApp: {tenantConfig.phone}</div>}
           </div>
           {tenantConfig.lgpdNotice && (

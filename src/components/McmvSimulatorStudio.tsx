@@ -108,7 +108,7 @@ export const McmvSimulatorStudio: React.FC<McmvSimulatorStudioProps> = ({
   return (
     <section
       id="simulador"
-      className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] py-14 sm:py-20"
+      className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] py-14 sm:py-20 overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--border-hairline)] pb-6">
@@ -128,11 +128,11 @@ export const McmvSimulatorStudio: React.FC<McmvSimulatorStudioProps> = ({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Interactive Sliders Panel */}
-          <SpotlightSurface className="lg:col-span-7 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] rounded-[var(--radius-card)] p-6 sm:p-8">
+          <SpotlightSurface className="lg:col-span-7 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] rounded-[var(--radius-card)] p-5 sm:p-8 min-w-0">
             <div className="space-y-6">
               {/* Income */}
               <div className="space-y-2">
-                <div className="flex items-center justify-between gap-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <label htmlFor="sim-income-range" className="text-sm font-medium text-[var(--text-primary)]">
                     Renda familiar bruta mensal
                   </label>
@@ -159,7 +159,7 @@ export const McmvSimulatorStudio: React.FC<McmvSimulatorStudioProps> = ({
 
               {/* FGTS */}
               <div className="space-y-2">
-                <div className="flex items-center justify-between gap-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <label htmlFor="sim-fgts-range" className="text-sm font-medium text-[var(--text-primary)]">
                     Saldo disponível de FGTS
                   </label>
@@ -186,7 +186,7 @@ export const McmvSimulatorStudio: React.FC<McmvSimulatorStudioProps> = ({
 
               {/* Property Value */}
               <div className="space-y-2">
-                <div className="flex items-center justify-between gap-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <label htmlFor="sim-prop-range" className="text-sm font-medium text-[var(--text-primary)]">
                     Valor de referência do lançamento
                   </label>
@@ -213,7 +213,7 @@ export const McmvSimulatorStudio: React.FC<McmvSimulatorStudioProps> = ({
 
               {/* Construction term */}
               <div className="space-y-2">
-                <div className="flex items-center justify-between gap-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <label htmlFor="sim-months-range" className="text-sm font-medium text-[var(--text-primary)]">
                     Prazo para parcelamento da entrada na obra
                   </label>
@@ -241,7 +241,7 @@ export const McmvSimulatorStudio: React.FC<McmvSimulatorStudioProps> = ({
           </SpotlightSurface>
 
           {/* Calculated Readout Panel */}
-          <SpotlightSurface className="lg:col-span-5 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] rounded-[var(--radius-card)] p-6 sm:p-8 flex flex-col justify-between">
+          <SpotlightSurface className="lg:col-span-5 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] rounded-[var(--radius-card)] p-5 sm:p-8 flex flex-col justify-between min-w-0">
             <div className="space-y-6">
               <div className="space-y-1.5 pb-4 border-b border-[var(--border-hairline)]">
                 <div className="text-xs font-medium text-[var(--text-secondary)]">
@@ -255,7 +255,7 @@ export const McmvSimulatorStudio: React.FC<McmvSimulatorStudioProps> = ({
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div className="p-3.5 bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-[var(--radius-btn)]">
                   <div className="text-[11px] text-[var(--text-secondary)]">
                     Parcela na obra (estimada)
@@ -285,7 +285,7 @@ export const McmvSimulatorStudio: React.FC<McmvSimulatorStudioProps> = ({
 
               {/* Payment Composition Bar */}
               <div className="space-y-2">
-                <div className="flex justify-between text-xs text-[var(--text-secondary)]">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-xs text-[var(--text-secondary)]">
                   <span>Composição estimada do imóvel</span>
                   <span className="font-mono-num">
                     Financiamento: {formatCurrencyBRL(estimate.estimatedFinancing)}
@@ -327,14 +327,14 @@ export const McmvSimulatorStudio: React.FC<McmvSimulatorStudioProps> = ({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-6">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-6">
               <button
                 type="button"
                 onClick={() => onApplyToLeadForm(String(income), String(fgts), summaryNote)}
-                className="btn-pill-primary flex-1 py-3 px-5 text-xs sm:text-sm font-medium group"
+                className="btn-pill-primary w-full sm:w-auto sm:flex-1 py-3 px-5 text-xs sm:text-sm font-medium group"
               >
                 <span>Receber Opções Compatíveis</span>
-                <span className="btn-arrow-disc">
+                <span className="btn-arrow-disc shrink-0">
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </button>
@@ -347,7 +347,7 @@ export const McmvSimulatorStudio: React.FC<McmvSimulatorStudioProps> = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={onTrackWhatsapp}
-                  className="btn-pill-secondary py-3 px-5 text-xs sm:text-sm font-medium"
+                  className="btn-pill-secondary w-full sm:w-auto py-3 px-5 text-xs sm:text-sm font-medium"
                 >
                   Enviar no WhatsApp
                 </a>

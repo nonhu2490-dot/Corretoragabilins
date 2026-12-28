@@ -64,13 +64,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
           : 'bg-[var(--bg-canvas)]/92 backdrop-blur-sm border-b border-[var(--border-hairline)]'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-3 sm:gap-8">
         {/* Zone 1: Clean single-line Brand Wordmark + Transparent GL Monogram */}
         <button
           type="button"
           onClick={() => handleNav('/')}
           aria-label={tenantConfig.commercialName || 'Gabriela Lins · RE/MAX Prospera'}
-          className="flex items-center shrink-0 bg-transparent hover:opacity-85 transition-opacity cursor-pointer"
+          className="flex items-center min-w-0 shrink bg-transparent hover:opacity-85 transition-opacity cursor-pointer"
         >
           <BrandLogo
             customLogoUrl={tenantConfig.logoUrl}
