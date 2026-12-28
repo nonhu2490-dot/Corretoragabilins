@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="gl-fav-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1C1917" />
+      <stop offset="100%" stop-color="#2F2924" />
+    </linearGradient>
+    <linearGradient id="gl-fav-gold" x1="12" y1="12" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6CCA0" />
+      <stop offset="100%" stop-color="#A67E47" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#gl-fav-bg)" />
+  <path d="M31 20.5C29 18.8 26.2 18 23.2 18C15.9 18 11 23.5 11 32C11 40.5 15.9 46 23.4 46C28.8 46 32.5 43.2 32.5 38.2V32.5H23.5" stroke="url(#gl-fav-gold)" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter" />
+  <path d="M39 18V46H53" stroke="#FAF9F6" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter" />
+</svg>

@@ -1,0 +1,213 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { ArrowUpRight } from 'lucide-react';
+import { BlurRevealText, MagneticButton } from './MotionEffects';
+
+interface NeighborhoodShowcaseProps {
+  onNavigateRegion: (regionQuery: string) => void;
+}
+
+const REGIONS = [
+  {
+    id: 'pinheiros',
+    label: 'Pinheiros',
+    subtitle: 'Zona Oeste · São Paulo',
+    headline: 'Arquitetura autoral, cafés a pé e mobilidade urbana',
+    desc: 'Um dos endereços com maior liquidez de São Paulo para quem busca apartamentos boutique, studios rentáveis ou moradia contemporânea perto do metrô.',
+    highlights: [
+      'Alta procura para locação de curto e longo prazo',
+      'Forte valorização em ruas arborizadas e transversais',
+      'Mix equilibrado de lançamentos e imóveis prontos',
+    ],
+    image: '/src/assets/images/demo_aurora_facade_1798308055655.jpg',
+    imageAlt: 'Arquitetura contemporânea de apartamento boutique em Pinheiros',
+    query: 'Pinheiros',
+    focus: 'Moradia & Renda',
+  },
+  {
+    id: 'jardins',
+    label: 'Jardins',
+    subtitle: 'Eixo Paulista · São Paulo',
+    headline: 'Ativos consolidados e proteção patrimonial de longo prazo',
+    desc: 'Ruas arborizadas, gastronomia de referência e empreendimentos de escassez real. Atuação discreta incluindo imóveis off-market selecionados.',
+    highlights: [
+      'Baixa oferta de terrenos e preservação de valor',
+      'Plantas amplas com iluminação natural privilegiada',
+      'Perfil ideal para consolidação patrimonial',
+    ],
+    image: '/src/assets/images/office_gabilins_editorial_1798486331353.jpg',
+    imageAlt: 'Ambiente editorial sofisticado nos Jardins em São Paulo',
+    query: 'Jardins',
+    focus: 'Alto Padrão',
+  },
+  {
+    id: 'morumbi',
+    label: 'Morumbi',
+    subtitle: 'Zona Sul · São Paulo',
+    headline: 'Metragem generosa, áreas verdes e privacidade residencial',
+    desc: 'Casas em condomínio fechado e edifícios com lazer completo para famílias que priorizam espaço interno, segurança e excelente custo por metro quadrado.',
+    highlights: [
+      'Ótima relação entre área privativa e investimento',
+      'Condomínios arborizados com lazer completo',
+      'Proximidade de escolas e clubes tradicionais',
+    ],
+    image: '/src/assets/images/demo_solaris_house_1798308058894.jpg',
+    imageAlt: 'Residência contemporânea com jardim e piscina em condomínio fechado',
+    query: 'Morumbi',
+    focus: 'Casas & Famílias',
+  },
+  {
+    id: 'abc',
+    label: 'ABC Paulista',
+    subtitle: 'Santo André · São Bernardo · São Caetano',
+    headline: 'Qualidade de vida metropolitana com potencial de valorização',
+    desc: 'Região consolidada com forte demanda própria, bairros residenciais tranquilos e ótimas oportunidades de compra na planta e imóveis prontos.',
+    highlights: [
+      'Mercado aquecido em Jardim, Campestre e Baeta Neves',
+      'Infraestrutura completa de comércio e serviços',
+      'Acesso estratégico às principais vias para a capital',
+    ],
+    image: '/src/assets/images/demo_botanico_living_1798308055847.jpg',
+    imageAlt: 'Living integrado com varanda arborizada no ABC Paulista',
+    query: 'Santo André',
+    focus: 'Lançamentos & Pronto',
+  },
+];
+
+export const NeighborhoodShowcase: React.FC<NeighborhoodShowcaseProps> = ({
+  onNavigateRegion,
+}) => {
+  const [activeId, setActiveId] = useState(REGIONS[0].id);
+  const current = REGIONS.find((r) => r.id === activeId) || REGIONS[0];
+
+  return (
+    <section className="editorial-grain relative bg-[var(--bg-obsidian)] text-[#faf9f6] py-20 sm:py-28 overflow-hidden">
+      {/* Ambient subtle warm horizon radial glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 right-[-10%] w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(154,117,66,0.18)_0%,transparent_70%)]"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 border-b border-white/12 pb-8">
+          <div className="space-y-3 max-w-2xl">
+            <div className="text-xs font-medium tracking-[0.08em] text-[#e0c694]">
+              Mapa de Atuação Especializada
+            </div>
+            <BlurRevealText
+              text="Regiões onde o endereço define liquidez e valorização"
+              className="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.06] text-white"
+            />
+          </div>
+
+          {/* Interactive Rounded Pill Selector */}
+          <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-full liquid-glass-dark">
+            {REGIONS.map((region) => {
+              const active = region.id === activeId;
+              return (
+                <button
+                  key={region.id}
+                  type="button"
+                  onClick={() => setActiveId(region.id)}
+                  className={`relative px-4 py-2 text-xs sm:text-sm font-medium rounded-full transition-colors whitespace-nowrap cursor-pointer ${
+                    active ? 'text-[#1c1917]' : 'text-white/75 hover:text-white'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="region-pill-active"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#fbfaf7] to-[#e7d3ad]"
+                    />
+                  )}
+                  <span className="relative z-10">{region.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Editorial Copy Panel */}
+          <div className="lg:col-span-5 space-y-7">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.id}
+                initial={{ opacity: 0, y: 16, filter: 'blur(6px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }}
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                className="space-y-6"
+              >
+                <div className="text-xs text-[#e0c694] flex flex-wrap items-center gap-2">
+                  <span>{current.subtitle}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{current.focus}</span>
+                </div>
+
+                <h3 className="font-display text-2xl sm:text-4xl font-semibold italic leading-[1.12] text-white headline-balance">
+                  {current.headline}
+                </h3>
+
+                <p className="text-sm sm:text-base text-white/75 leading-relaxed">
+                  {current.desc}
+                </p>
+
+                <ul className="space-y-3 pt-2 border-t border-white/12">
+                  {current.highlights.map((item, idx) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 text-sm text-white/85"
+                    >
+                      <span className="font-mono-num text-[11px] text-[#e0c694] pt-0.5 shrink-0">
+                        0{idx + 1}
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="pt-2">
+                  <MagneticButton>
+                    <button
+                      type="button"
+                      onClick={() => onNavigateRegion(current.query)}
+                      className="btn-pill-glass px-6 py-3 text-xs sm:text-sm font-medium group"
+                    >
+                      <span>Ver imóveis em {current.label}</span>
+                      <span className="btn-arrow-disc">
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </span>
+                    </button>
+                  </MagneticButton>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Cinematic Full-Frame Architectural Photograph */}
+          <div className="lg:col-span-7 relative aspect-[16/10] rounded-[1.5rem] overflow-hidden border border-white/12 bg-black/40 shadow-[0_32px_90px_-34px_rgba(0,0,0,0.85)]">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={current.image}
+                src={current.image}
+                alt={current.imageAlt}
+                referrerPolicy="no-referrer"
+                initial={{ opacity: 0, scale: 1.06, filter: 'blur(6px)' }}
+                animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, scale: 0.985 }}
+                transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+                className="w-full h-full object-cover"
+              />
+            </AnimatePresence>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent pointer-events-none" />
+            <div className="absolute bottom-5 left-6 right-6 flex items-center justify-between text-xs text-white/90">
+              <span className="font-display italic text-lg">{current.label}</span>
+              <span className="font-mono-num opacity-80">{current.subtitle}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};

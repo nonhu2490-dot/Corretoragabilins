@@ -1,0 +1,217 @@
+{
+  "entities": {
+    "TenantConfig": {
+      "title": "TenantConfig",
+      "description": "Public site configuration, broker profile, branding, and visual theme settings for a real estate launch tenant.",
+      "type": "object",
+      "properties": {
+        "tenantId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "brokerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "commercialName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "instagramHandle": { "type": "string", "maxLength": 80 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "creci": { "type": "string", "maxLength": 60 },
+        "bio": { "type": "string", "maxLength": 1000 },
+        "story": { "type": "string", "maxLength": 5000 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 200 },
+        "city": { "type": "string", "maxLength": 120 },
+        "regions": { "type": "string", "maxLength": 500 },
+        "domain": { "type": "string", "maxLength": 200 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "brokerPhotoUrl": { "type": "string", "maxLength": 1000 },
+        "heroTitle": { "type": "string", "maxLength": 200 },
+        "heroSubtitle": { "type": "string", "maxLength": 500 },
+        "heroImageUrl": { "type": "string", "maxLength": 1000 },
+        "themePreset": {
+          "type": "string",
+          "enum": [
+            "moderno_acessivel",
+            "minimalista_premium",
+            "lancamento_contemporaneo",
+            "confianca_realizacao",
+            "editorial_imobiliario"
+          ]
+        },
+        "accentColor": { "type": "string", "maxLength": 20 },
+        "primaryColor": { "type": "string", "maxLength": 20 },
+        "backgroundColor": { "type": "string", "maxLength": 20 },
+        "fontDisplay": { "type": "string", "maxLength": 80 },
+        "fontBody": { "type": "string", "maxLength": 80 },
+        "lgpdNotice": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tenantId", "ownerUid", "brokerName", "commercialName", "themePreset", "createdAt", "updatedAt"]
+    },
+    "Launch": {
+      "title": "Launch",
+      "description": "Real estate launch or residential development listed on the public catalog.",
+      "type": "object",
+      "properties": {
+        "tenantId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 140, "pattern": "^[a-z0-9-]+$" },
+        "code": { "type": "string", "maxLength": 40 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "developer": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["lancamento", "em_obras", "entrega_prevista", "pronto"] },
+        "category": { "type": "string", "enum": ["apartamento", "casa", "condominio", "comercial"] },
+        "priceMin": { "type": "number" },
+        "priceMax": { "type": "number" },
+        "priceLabel": { "type": "string", "maxLength": 120 },
+        "mcmvEligible": { "type": "boolean" },
+        "fgtsAccepted": { "type": "boolean" },
+        "entryFacilitated": { "type": "boolean" },
+        "deliveryForecast": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 120 },
+        "neighborhood": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 250 },
+        "showMap": { "type": "boolean" },
+        "areaMin": { "type": "number" },
+        "areaMax": { "type": "number" },
+        "bedrooms": { "type": "integer" },
+        "suites": { "type": "integer" },
+        "bathrooms": { "type": "integer" },
+        "parkingSpots": { "type": "integer" },
+        "description": { "type": "string", "maxLength": 6000 },
+        "commercialCopy": { "type": "string", "maxLength": 6000 },
+        "mcmvConditions": { "type": "string", "maxLength": 2000 },
+        "differentials": { "type": "array", "maxLength": 25 },
+        "mediaGallery": { "type": "array", "maxLength": 30 },
+        "floorPlans": { "type": "array", "maxLength": 15 },
+        "videoUrl": { "type": "string", "maxLength": 1000 },
+        "tourScript": { "type": "array", "maxLength": 20 },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 300 },
+        "published": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tenantId", "ownerUid", "slug", "title", "status", "category", "published", "createdAt", "updatedAt"]
+    },
+    "LandingPage": {
+      "title": "LandingPage",
+      "description": "High-conversion commercial landing page generated for a specific real estate launch.",
+      "type": "object",
+      "properties": {
+        "tenantId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "launchId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 140, "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "headline": { "type": "string", "maxLength": 240 },
+        "subheadline": { "type": "string", "maxLength": 500 },
+        "ctaText": { "type": "string", "maxLength": 80 },
+        "highlights": { "type": "array", "maxLength": 12 },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 300 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tenantId", "ownerUid", "launchId", "slug", "title", "headline", "published", "createdAt", "updatedAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Private lead or MCMV financing simulation submitted by a prospective buyer.",
+      "type": "object",
+      "properties": {
+        "tenantId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tenantOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "launchId": { "type": "string", "maxLength": 128 },
+        "launchTitle": { "type": "string", "maxLength": 160 },
+        "landingPageId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 200 },
+        "monthlyIncome": { "type": "number" },
+        "fgtsAmount": { "type": "number" },
+        "interestType": { "type": "string", "enum": ["simulacao_mcmv", "agendar_visita", "informacoes", "oferta_lp"] },
+        "message": { "type": "string", "maxLength": 2000 },
+        "lgpdConsent": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["novo", "em_atendimento", "simulado", "visitou", "fechado"] },
+        "sourcePath": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tenantId", "tenantOwnerUid", "name", "phone", "interestType", "lgpdConsent", "status", "createdAt", "updatedAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Verified client testimonial managed by the broker.",
+      "type": "object",
+      "properties": {
+        "tenantId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "context": { "type": "string", "maxLength": 160 },
+        "quote": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tenantId", "ownerUid", "clientName", "quote", "published", "createdAt", "updatedAt"]
+    },
+    "AnalyticsEvent": {
+      "title": "AnalyticsEvent",
+      "description": "Write-only public visit telemetry event for launch pages and landing pages.",
+      "type": "object",
+      "properties": {
+        "tenantId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tenantOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "eventType": { "type": "string", "enum": ["launch_view", "landing_view", "whatsapp_click", "virtual_tour_open"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tenantId", "tenantOwnerUid", "eventType", "targetId", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator role mapping for multi-tenant broker management.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "tenantId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["super_admin", "broker_admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "tenantId", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/tenants/{tenantId}": {
+      "schema": { "$ref": "#/entities/TenantConfig" },
+      "description": "Tenant configuration and broker branding documents."
+    },
+    "/launches/{launchId}": {
+      "schema": { "$ref": "#/entities/Launch" },
+      "description": "Real estate launches and residential developments."
+    },
+    "/landingPages/{landingId}": {
+      "schema": { "$ref": "#/entities/LandingPage" },
+      "description": "Dedicated commercial offer landing pages."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/Lead" },
+      "description": "Private buyer inquiries and MCMV simulation leads."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Verified client testimonials."
+    },
+    "/analyticsEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/AnalyticsEvent" },
+      "description": "Public page view and interaction events readable only by admins."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin role registry."
+    }
+  }
+}

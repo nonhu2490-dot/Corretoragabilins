@@ -1,0 +1,477 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1ede5;
+  --bg-obsidian: #13110f;
+  --bg-obsidian-surface: #1b1815;
+  --text-primary: #1c1917;
+  --text-secondary: #57534e;
+  --border-hairline: rgba(28, 25, 23, 0.1);
+  --accent-primary: #1c1917;
+  --accent-secondary: #9a7542;
+  --accent-gold-soft: #e0c694;
+  --accent-contrast: #faf9f6;
+  --font-display: "Cormorant Garamond", serif;
+  --font-body: "DM Sans", sans-serif;
+  --radius-card: 1.125rem;
+  --radius-btn: 9999px;
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+/* Subtle tactile architectural paper grain (no generic flat digital look) */
+.editorial-grain {
+  position: relative;
+}
+
+.editorial-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  z-index: 1;
+}
+
+/* ===== Motionsites-inspired Liquid Glass Surface Recipes ===== */
+.liquid-glass-dark {
+  background: linear-gradient(
+    135deg,
+    rgba(22, 19, 17, 0.68) 0%,
+    rgba(32, 27, 23, 0.48) 100%
+  );
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 24px 60px -28px rgba(0, 0, 0, 0.65);
+}
+
+.liquid-glass-light {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(250, 249, 246, 0.8) 100%
+  );
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(28, 25, 23, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 24px 56px -26px rgba(28, 25, 23, 0.22);
+}
+
+.dark .liquid-glass-light {
+  background: linear-gradient(
+    135deg,
+    rgba(19, 26, 34, 0.86) 0%,
+    rgba(11, 15, 20, 0.78) 100%
+  );
+  border: 1px solid rgba(248, 250, 252, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(248, 250, 252, 0.14),
+    0 24px 60px -28px rgba(0, 0, 0, 0.7);
+}
+
+.liquid-glass-header {
+  background: color-mix(in srgb, var(--bg-canvas) 82%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* ===== Signature Rounded Architectural Buttons with Tactile Motion ===== */
+.btn-pill-primary,
+.btn-pill-secondary,
+.btn-pill-glass,
+.btn-pill-accent {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  overflow: hidden;
+  isolation: isolate;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.28s var(--ease-spring),
+    box-shadow 0.35s var(--ease-cinematic),
+    border-color 0.3s var(--ease-cinematic),
+    color 0.3s var(--ease-cinematic);
+}
+
+.btn-pill-primary:active,
+.btn-pill-secondary:active,
+.btn-pill-glass:active,
+.btn-pill-accent:active {
+  transform: scale(0.965);
+}
+
+.btn-pill-primary:focus-visible,
+.btn-pill-secondary:focus-visible,
+.btn-pill-glass:focus-visible,
+.btn-pill-accent:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 2px;
+}
+
+/* Rising curtain fill on primary rounded button */
+.btn-pill-primary {
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 26px -14px rgba(28, 25, 23, 0.55);
+}
+
+.btn-pill-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, #8b6636 0%, #b38d53 100%);
+  transform: translateY(102%);
+  transition: transform 0.42s var(--ease-cinematic);
+  z-index: -1;
+}
+
+.btn-pill-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.28) 49%,
+    transparent 74%
+  );
+  transform: translateX(-135%);
+  transition: transform 0.72s var(--ease-cinematic);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.btn-pill-primary:hover {
+  transform: translateY(-1.5px);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 14px 32px -12px rgba(154, 117, 66, 0.48);
+}
+
+.btn-pill-primary:hover::before {
+  transform: translateY(0%);
+}
+
+.btn-pill-primary:hover::after {
+  transform: translateX(135%);
+}
+
+/* Secondary hairline outline pill with smooth dark ink fill */
+.btn-pill-secondary {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid color-mix(in srgb, var(--text-primary) 18%, transparent);
+  box-shadow: 0 4px 16px -12px rgba(28, 25, 23, 0.22);
+}
+
+.btn-pill-secondary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent-primary);
+  transform: translateY(102%);
+  transition: transform 0.38s var(--ease-cinematic);
+  z-index: -1;
+}
+
+.btn-pill-secondary:hover {
+  transform: translateY(-1.5px);
+  color: var(--accent-contrast);
+  border-color: var(--accent-primary);
+  box-shadow: 0 12px 28px -14px rgba(28, 25, 23, 0.4);
+}
+
+.btn-pill-secondary:hover::before {
+  transform: translateY(0%);
+}
+
+/* Liquid glass frosted pill (for hero / obsidian bands) */
+.btn-pill-glass {
+  background: rgba(255, 255, 255, 0.1);
+  color: #faf9f6;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-pill-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 76%
+  );
+  transform: translateX(-135%);
+  transition: transform 0.72s var(--ease-cinematic);
+  pointer-events: none;
+}
+
+.btn-pill-glass:hover {
+  transform: translateY(-1.5px);
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(224, 198, 148, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 14px 34px -16px rgba(0, 0, 0, 0.6);
+}
+
+.btn-pill-glass:hover::after {
+  transform: translateX(135%);
+}
+
+/* Champagne bronze / ivory accent pill for hero focus */
+.btn-pill-accent {
+  background: linear-gradient(135deg, #fbfaf7 0%, #f0e6d2 100%);
+  color: #1c1917;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 14px 34px -14px rgba(0, 0, 0, 0.55);
+}
+
+.btn-pill-accent::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #e0c694 0%, #b58d52 100%);
+  transform: translateY(102%);
+  transition: transform 0.42s var(--ease-cinematic);
+  z-index: -1;
+}
+
+.btn-pill-accent::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 76%
+  );
+  transform: translateX(-135%);
+  transition: transform 0.72s var(--ease-cinematic);
+  pointer-events: none;
+}
+
+.btn-pill-accent:hover {
+  transform: translateY(-1.5px);
+  color: #14110e;
+  box-shadow: 0 18px 38px -14px rgba(224, 198, 148, 0.42);
+}
+
+.btn-pill-accent:hover::before {
+  transform: translateY(0%);
+}
+
+.btn-pill-accent:hover::after {
+  transform: translateX(135%);
+}
+
+/* Trailing circular arrow badge inside rounded buttons */
+.btn-arrow-disc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
+  transition: transform 0.35s var(--ease-spring), background-color 0.3s ease;
+}
+
+.group:hover .btn-arrow-disc,
+button:hover > .btn-arrow-disc,
+a:hover > .btn-arrow-disc {
+  transform: translateX(2.5px) rotate(-14deg);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.btn-pill-accent .btn-arrow-disc {
+  background: rgba(28, 25, 23, 0.1);
+}
+
+.btn-pill-accent:hover .btn-arrow-disc {
+  background: rgba(28, 25, 23, 0.18);
+}
+
+.btn-pill-secondary .btn-arrow-disc {
+  background: rgba(28, 25, 23, 0.07);
+}
+
+.btn-pill-secondary:hover .btn-arrow-disc {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Specular light sheen helper */
+.specular-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.specular-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.26) 48%,
+    transparent 72%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.7s var(--ease-cinematic);
+  pointer-events: none;
+}
+
+.specular-sheen:hover::after {
+  transform: translateX(130%);
+}
+
+/* Smooth architectural Ken Burns subtle breathing drift */
+@keyframes kenBurnsAmbient {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(-0.6%, -0.4%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.ken-burns-ambient {
+  animation: kenBurnsAmbient 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Elegant animated hairline underline for navigation links */
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: var(--accent-secondary);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.38s var(--ease-cinematic);
+}
+
+.nav-underline:hover::after,
+.nav-underline[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Custom sleek editorial range sliders */
+input[type="range"].range-editorial {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--text-primary) 14%, transparent);
+  outline: none;
+}
+
+input[type="range"].range-editorial::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  border: 2px solid #faf9f6;
+  box-shadow: 0 4px 14px -2px rgba(28, 25, 23, 0.45);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
+}
+
+input[type="range"].range-editorial::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+  background: var(--accent-secondary);
+}
+
+input[type="range"].range-editorial::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  border: 2px solid #faf9f6;
+  box-shadow: 0 4px 14px -2px rgba(28, 25, 23, 0.45);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ken-burns-ambient {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Gabi Lins — Consultoria Imobiliária | São Paulo & ABC",
+  "description": "Plataforma imobiliária de Gabi Lins (@gabilins.corretora · CRECI 172083-F) em São Paulo e ABC Paulista. Busca personalizada, lançamentos, investimentos e simulação financeira.",
+  "requestFramePermissions": [],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,475 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Health check document (read-only single doc)
+    match /test/connection {
+      allow get: if true;
+      allow write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSlug(slug) {
+      return slug is string && slug.size() >= 2 && slug.size() <= 140 && slug.matches('^[a-z0-9-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isPasswordAdminAccount() {
+      return isSignedIn() &&
+        request.auth.token.firebase.sign_in_provider == 'password' &&
+        request.auth.token.email == 'admin@x.com';
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && (request.auth.token.email_verified == true || isPasswordAdminAccount());
+    }
+
+    function isBootstrappedAdmin() {
+      return (isSignedIn() && request.auth.token.email_verified == true && request.auth.token.email == 'nonhu2490@gmail.com') ||
+        isPasswordAdminAccount();
+    }
+
+    function isAdminDoc() {
+      return isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || isAdminDoc();
+    }
+
+    function isOwnerOfData(data) {
+      return isVerifiedUser() && data.ownerUid == request.auth.uid;
+    }
+
+    function isValidThemePreset(preset) {
+      return preset in [
+        'moderno_acessivel',
+        'minimalista_premium',
+        'lancamento_contemporaneo',
+        'confianca_realizacao',
+        'editorial_imobiliario'
+      ];
+    }
+
+    function isValidLaunchStatus(status) {
+      return status in ['lancamento', 'em_obras', 'entrega_prevista', 'pronto'];
+    }
+
+    function isValidLaunchCategory(cat) {
+      return cat in ['apartamento', 'casa', 'condominio', 'comercial'];
+    }
+
+    function isValidInterestType(t) {
+      return t in ['simulacao_mcmv', 'agendar_visita', 'informacoes', 'oferta_lp'];
+    }
+
+    function isValidLeadStatus(s) {
+      return s in ['novo', 'em_atendimento', 'simulado', 'visitou', 'fechado'];
+    }
+
+    function isValidAnalyticsType(t) {
+      return t in ['launch_view', 'landing_view', 'whatsapp_click', 'virtual_tour_open'];
+    }
+
+    function isOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isOptionalNumber(data, key) {
+      return !(key in data) || (data[key] is number);
+    }
+
+    function isOptionalBool(data, key) {
+      return !(key in data) || (data[key] is bool);
+    }
+
+    function isValidStringList(data, key, maxItems, maxItemLen) {
+      return !(key in data) || (
+        data[key] is list &&
+        data[key].size() <= maxItems &&
+        (data[key].size() == 0 || (data[key][0] is string && data[key][0].size() <= maxItemLen))
+      );
+    }
+
+    function isValidMediaList(data, key, maxItems) {
+      return !(key in data) || (
+        data[key] is list &&
+        data[key].size() <= maxItems &&
+        (data[key].size() == 0 || (data[key][0] is map && data[key][0].url is string && data[key][0].url.size() <= 1000))
+      );
+    }
+
+    function isValidTourScriptList(data, key, maxItems) {
+      return !(key in data) || (
+        data[key] is list &&
+        data[key].size() <= maxItems &&
+        (data[key].size() == 0 || (data[key][0] is map && data[key][0].narration is string && data[key][0].narration.size() <= 1000))
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidTenantConfig(data) {
+      return data.keys().hasAll(['tenantId', 'ownerUid', 'brokerName', 'commercialName', 'themePreset', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'tenantId', 'ownerUid', 'ownerEmail', 'brokerName', 'commercialName',
+          'instagramHandle', 'instagramUrl', 'creci', 'bio', 'story',
+          'whatsapp', 'phone', 'email', 'city', 'regions', 'domain',
+          'logoUrl', 'brokerPhotoUrl', 'heroTitle', 'heroSubtitle', 'heroImageUrl',
+          'themePreset', 'accentColor', 'primaryColor', 'backgroundColor',
+          'fontDisplay', 'fontBody', 'lgpdNotice', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.tenantId) &&
+        data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128 &&
+        data.brokerName is string && data.brokerName.size() >= 1 && data.brokerName.size() <= 120 &&
+        data.commercialName is string && data.commercialName.size() >= 1 && data.commercialName.size() <= 120 &&
+        isValidThemePreset(data.themePreset) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        isOptionalString(data, 'ownerEmail', 200) &&
+        isOptionalString(data, 'instagramHandle', 80) &&
+        isOptionalString(data, 'instagramUrl', 300) &&
+        isOptionalString(data, 'creci', 60) &&
+        isOptionalString(data, 'bio', 1000) &&
+        isOptionalString(data, 'story', 5000) &&
+        isOptionalString(data, 'whatsapp', 30) &&
+        isOptionalString(data, 'phone', 30) &&
+        isOptionalString(data, 'email', 200) &&
+        isOptionalString(data, 'city', 120) &&
+        isOptionalString(data, 'regions', 500) &&
+        isOptionalString(data, 'domain', 200) &&
+        isOptionalString(data, 'logoUrl', 1000) &&
+        isOptionalString(data, 'brokerPhotoUrl', 1000) &&
+        isOptionalString(data, 'heroTitle', 200) &&
+        isOptionalString(data, 'heroSubtitle', 500) &&
+        isOptionalString(data, 'heroImageUrl', 1000) &&
+        isOptionalString(data, 'accentColor', 20) &&
+        isOptionalString(data, 'primaryColor', 20) &&
+        isOptionalString(data, 'backgroundColor', 20) &&
+        isOptionalString(data, 'fontDisplay', 80) &&
+        isOptionalString(data, 'fontBody', 80) &&
+        isOptionalString(data, 'lgpdNotice', 1000);
+    }
+
+    function isValidLaunch(data) {
+      return data.keys().hasAll(['tenantId', 'ownerUid', 'slug', 'title', 'status', 'category', 'published', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'tenantId', 'ownerUid', 'slug', 'code', 'title', 'developer', 'status', 'category',
+          'priceMin', 'priceMax', 'priceLabel', 'mcmvEligible', 'fgtsAccepted', 'entryFacilitated',
+          'deliveryForecast', 'city', 'neighborhood', 'address', 'showMap',
+          'areaMin', 'areaMax', 'bedrooms', 'suites', 'bathrooms', 'parkingSpots',
+          'description', 'commercialCopy', 'mcmvConditions', 'differentials',
+          'mediaGallery', 'floorPlans', 'videoUrl', 'tourScript',
+          'seoTitle', 'seoDescription', 'published', 'featured', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.tenantId) &&
+        data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128 &&
+        isValidSlug(data.slug) &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 160 &&
+        isValidLaunchStatus(data.status) &&
+        isValidLaunchCategory(data.category) &&
+        data.published is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        isOptionalString(data, 'code', 40) &&
+        isOptionalString(data, 'developer', 120) &&
+        isOptionalNumber(data, 'priceMin') &&
+        isOptionalNumber(data, 'priceMax') &&
+        isOptionalString(data, 'priceLabel', 120) &&
+        isOptionalBool(data, 'mcmvEligible') &&
+        isOptionalBool(data, 'fgtsAccepted') &&
+        isOptionalBool(data, 'entryFacilitated') &&
+        isOptionalString(data, 'deliveryForecast', 80) &&
+        isOptionalString(data, 'city', 120) &&
+        isOptionalString(data, 'neighborhood', 120) &&
+        isOptionalString(data, 'address', 250) &&
+        isOptionalBool(data, 'showMap') &&
+        isOptionalNumber(data, 'areaMin') &&
+        isOptionalNumber(data, 'areaMax') &&
+        isOptionalNumber(data, 'bedrooms') &&
+        isOptionalNumber(data, 'suites') &&
+        isOptionalNumber(data, 'bathrooms') &&
+        isOptionalNumber(data, 'parkingSpots') &&
+        isOptionalString(data, 'description', 6000) &&
+        isOptionalString(data, 'commercialCopy', 6000) &&
+        isOptionalString(data, 'mcmvConditions', 2000) &&
+        isValidStringList(data, 'differentials', 25, 200) &&
+        isValidMediaList(data, 'mediaGallery', 30) &&
+        isValidMediaList(data, 'floorPlans', 15) &&
+        isOptionalString(data, 'videoUrl', 1000) &&
+        isValidTourScriptList(data, 'tourScript', 20) &&
+        isOptionalString(data, 'seoTitle', 120) &&
+        isOptionalString(data, 'seoDescription', 300) &&
+        isOptionalBool(data, 'featured');
+    }
+
+    function isValidLandingPage(data) {
+      return data.keys().hasAll(['tenantId', 'ownerUid', 'launchId', 'slug', 'title', 'headline', 'published', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'tenantId', 'ownerUid', 'launchId', 'slug', 'title', 'headline',
+          'subheadline', 'ctaText', 'highlights', 'seoTitle', 'seoDescription',
+          'published', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.tenantId) &&
+        data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128 &&
+        isValidId(data.launchId) &&
+        isValidSlug(data.slug) &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 160 &&
+        data.headline is string && data.headline.size() >= 2 && data.headline.size() <= 240 &&
+        data.published is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        isOptionalString(data, 'subheadline', 500) &&
+        isOptionalString(data, 'ctaText', 80) &&
+        isValidStringList(data, 'highlights', 12, 200) &&
+        isOptionalString(data, 'seoTitle', 120) &&
+        isOptionalString(data, 'seoDescription', 300);
+    }
+
+    function isValidLead(data) {
+      return data.keys().hasAll(['tenantId', 'tenantOwnerUid', 'name', 'phone', 'interestType', 'lgpdConsent', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'tenantId', 'tenantOwnerUid', 'launchId', 'launchTitle', 'landingPageId',
+          'name', 'phone', 'email', 'monthlyIncome', 'fgtsAmount',
+          'interestType', 'message', 'lgpdConsent', 'status', 'sourcePath',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.tenantId) &&
+        data.tenantOwnerUid is string && data.tenantOwnerUid.size() >= 1 && data.tenantOwnerUid.size() <= 128 &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+        data.phone is string && data.phone.size() >= 6 && data.phone.size() <= 30 &&
+        isValidInterestType(data.interestType) &&
+        data.lgpdConsent is bool &&
+        isValidLeadStatus(data.status) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        isOptionalString(data, 'launchId', 128) &&
+        isOptionalString(data, 'launchTitle', 160) &&
+        isOptionalString(data, 'landingPageId', 128) &&
+        isOptionalString(data, 'email', 200) &&
+        isOptionalNumber(data, 'monthlyIncome') &&
+        isOptionalNumber(data, 'fgtsAmount') &&
+        isOptionalString(data, 'message', 2000) &&
+        isOptionalString(data, 'sourcePath', 200);
+    }
+
+    function isValidTestimonial(data) {
+      return data.keys().hasAll(['tenantId', 'ownerUid', 'clientName', 'quote', 'published', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['tenantId', 'ownerUid', 'clientName', 'context', 'quote', 'published', 'createdAt', 'updatedAt']) &&
+        isValidId(data.tenantId) &&
+        data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128 &&
+        data.clientName is string && data.clientName.size() >= 2 && data.clientName.size() <= 120 &&
+        data.quote is string && data.quote.size() >= 10 && data.quote.size() <= 1000 &&
+        data.published is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        isOptionalString(data, 'context', 160);
+    }
+
+    function isValidAnalyticsEvent(data) {
+      return data.keys().hasAll(['tenantId', 'tenantOwnerUid', 'eventType', 'targetId', 'createdAt']) &&
+        data.keys().hasOnly(['tenantId', 'tenantOwnerUid', 'eventType', 'targetId', 'createdAt']) &&
+        isValidId(data.tenantId) &&
+        data.tenantOwnerUid is string && data.tenantOwnerUid.size() >= 1 && data.tenantOwnerUid.size() <= 128 &&
+        isValidAnalyticsType(data.eventType) &&
+        isValidId(data.targetId) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['uid', 'email', 'tenantId', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'tenantId', 'role', 'createdAt']) &&
+        isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+        isValidId(data.tenantId) &&
+        data.role in ['super_admin', 'broker_admin'] &&
+        data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+    match /tenants/{tenantId} {
+      allow get: if isValidId(tenantId);
+      allow list: if isBootstrappedAdmin() || (isVerifiedUser() && resource.data.ownerUid == request.auth.uid);
+
+      allow create: if isVerifiedUser() &&
+        isValidId(tenantId) &&
+        isValidTenantConfig(incoming()) &&
+        incoming().tenantId == tenantId &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(tenantId) &&
+        isValidTenantConfig(incoming()) &&
+        (isBootstrappedAdmin() || existing().ownerUid == request.auth.uid) &&
+        incoming().tenantId == existing().tenantId &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'ownerEmail', 'brokerName', 'commercialName', 'instagramHandle', 'instagramUrl',
+          'creci', 'bio', 'story', 'whatsapp', 'phone', 'email', 'city', 'regions', 'domain',
+          'logoUrl', 'brokerPhotoUrl', 'heroTitle', 'heroSubtitle', 'heroImageUrl',
+          'themePreset', 'accentColor', 'primaryColor', 'backgroundColor',
+          'fontDisplay', 'fontBody', 'lgpdNotice', 'updatedAt'
+        ]);
+
+      allow delete: if isBootstrappedAdmin() && isValidId(tenantId);
+    }
+
+    match /launches/{launchId} {
+      allow get: if isValidId(launchId) && (existing().published == true || isBootstrappedAdmin() || isOwnerOfData(existing()));
+      allow list: if resource.data.published == true || isBootstrappedAdmin() || (isVerifiedUser() && resource.data.ownerUid == request.auth.uid);
+
+      allow create: if isVerifiedUser() &&
+        isValidId(launchId) &&
+        isValidLaunch(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/tenants/$(incoming().tenantId)) &&
+        (isBootstrappedAdmin() || get(/databases/$(database)/documents/tenants/$(incoming().tenantId)).data.ownerUid == request.auth.uid);
+
+      allow update: if isVerifiedUser() &&
+        isValidId(launchId) &&
+        isValidLaunch(incoming()) &&
+        (isBootstrappedAdmin() || existing().ownerUid == request.auth.uid) &&
+        incoming().tenantId == existing().tenantId &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'slug', 'code', 'title', 'developer', 'status', 'category',
+          'priceMin', 'priceMax', 'priceLabel', 'mcmvEligible', 'fgtsAccepted', 'entryFacilitated',
+          'deliveryForecast', 'city', 'neighborhood', 'address', 'showMap',
+          'areaMin', 'areaMax', 'bedrooms', 'suites', 'bathrooms', 'parkingSpots',
+          'description', 'commercialCopy', 'mcmvConditions', 'differentials',
+          'mediaGallery', 'floorPlans', 'videoUrl', 'tourScript',
+          'seoTitle', 'seoDescription', 'published', 'featured', 'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedUser() && isValidId(launchId) && (isBootstrappedAdmin() || existing().ownerUid == request.auth.uid);
+    }
+
+    match /landingPages/{landingId} {
+      allow get: if isValidId(landingId) && (existing().published == true || isBootstrappedAdmin() || isOwnerOfData(existing()));
+      allow list: if resource.data.published == true || isBootstrappedAdmin() || (isVerifiedUser() && resource.data.ownerUid == request.auth.uid);
+
+      allow create: if isVerifiedUser() &&
+        isValidId(landingId) &&
+        isValidLandingPage(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/tenants/$(incoming().tenantId)) &&
+        exists(/databases/$(database)/documents/launches/$(incoming().launchId)) &&
+        (isBootstrappedAdmin() || get(/databases/$(database)/documents/tenants/$(incoming().tenantId)).data.ownerUid == request.auth.uid);
+
+      allow update: if isVerifiedUser() &&
+        isValidId(landingId) &&
+        isValidLandingPage(incoming()) &&
+        (isBootstrappedAdmin() || existing().ownerUid == request.auth.uid) &&
+        incoming().tenantId == existing().tenantId &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().launchId == existing().launchId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'slug', 'title', 'headline', 'subheadline', 'ctaText',
+          'highlights', 'seoTitle', 'seoDescription', 'published', 'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedUser() && isValidId(landingId) && (isBootstrappedAdmin() || existing().ownerUid == request.auth.uid);
+    }
+
+    match /leads/{leadId} {
+      allow get: if isValidId(leadId) && (isBootstrappedAdmin() || (isVerifiedUser() && existing().tenantOwnerUid == request.auth.uid));
+      allow list: if isBootstrappedAdmin() || (isVerifiedUser() && resource.data.tenantOwnerUid == request.auth.uid);
+
+      allow create: if isValidId(leadId) &&
+        isValidLead(incoming()) &&
+        incoming().lgpdConsent == true &&
+        incoming().status == 'novo' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/tenants/$(incoming().tenantId)) &&
+        get(/databases/$(database)/documents/tenants/$(incoming().tenantId)).data.ownerUid == incoming().tenantOwnerUid;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(leadId) &&
+        isValidLead(incoming()) &&
+        (isBootstrappedAdmin() || existing().tenantOwnerUid == request.auth.uid) &&
+        (existing().status != 'fechado' || isAdmin()) &&
+        incoming().tenantId == existing().tenantId &&
+        incoming().tenantOwnerUid == existing().tenantOwnerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'message', 'updatedAt']);
+
+      allow delete: if isVerifiedUser() && isValidId(leadId) && (isBootstrappedAdmin() || existing().tenantOwnerUid == request.auth.uid);
+    }
+
+    match /testimonials/{testimonialId} {
+      allow get: if isValidId(testimonialId) && (existing().published == true || isBootstrappedAdmin() || isOwnerOfData(existing()));
+      allow list: if resource.data.published == true || isBootstrappedAdmin() || (isVerifiedUser() && resource.data.ownerUid == request.auth.uid);
+
+      allow create: if isVerifiedUser() &&
+        isValidId(testimonialId) &&
+        isValidTestimonial(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/tenants/$(incoming().tenantId));
+
+      allow update: if isVerifiedUser() &&
+        isValidId(testimonialId) &&
+        isValidTestimonial(incoming()) &&
+        (isBootstrappedAdmin() || existing().ownerUid == request.auth.uid) &&
+        incoming().tenantId == existing().tenantId &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['clientName', 'context', 'quote', 'published', 'updatedAt']);
+
+      allow delete: if isVerifiedUser() && isValidId(testimonialId) && (isBootstrappedAdmin() || existing().ownerUid == request.auth.uid);
+    }
+
+    match /analyticsEvents/{eventId} {
+      allow get: if isValidId(eventId) && (isBootstrappedAdmin() || (isVerifiedUser() && existing().tenantOwnerUid == request.auth.uid));
+      allow list: if isBootstrappedAdmin() || (isVerifiedUser() && resource.data.tenantOwnerUid == request.auth.uid);
+
+      allow create: if isValidId(eventId) &&
+        isValidAnalyticsEvent(incoming()) &&
+        incoming().createdAt == request.time &&
+        exists(/databases/$(database)/documents/tenants/$(incoming().tenantId)) &&
+        get(/databases/$(database)/documents/tenants/$(incoming().tenantId)).data.ownerUid == incoming().tenantOwnerUid;
+
+      allow update, delete: if false;
+    }
+
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isBootstrappedAdmin() || (isVerifiedUser() && request.auth.uid == uid));
+      allow list: if isBootstrappedAdmin();
+      allow create, update, delete: if isBootstrappedAdmin() && isValidId(uid) && (request.method == 'delete' || isValidAdminUser(incoming()));
+    }
+  }
+}

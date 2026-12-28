@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/**/*.ts": {
+      "includeFiles": "firebase-applet-config.json"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/((?!api/|assets/|src/assets/|uploads/|.*\\.(?:png|jpg|jpeg|webp|svg|gif|ico|woff2?|css|js|map|json|txt|xml)$).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
