@@ -1,6 +1,7 @@
 export type ThemePresetId =
   | 'moderno_acessivel'
   | 'minimalista_premium'
+  | 'remax_prospera'
   | 'lancamento_contemporaneo'
   | 'confianca_realizacao'
   | 'editorial_imobiliario';

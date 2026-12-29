@@ -7,6 +7,7 @@
   --bg-subtle: #f1ede5;
   --bg-obsidian: #13110f;
   --bg-obsidian-surface: #1b1815;
+  --hero-scrim-base: #110f0e;
   --text-primary: #1c1917;
   --text-secondary: #57534e;
   --border-hairline: rgba(28, 25, 23, 0.1);
@@ -14,6 +15,24 @@
   --accent-secondary: #9a7542;
   --accent-gold-soft: #e0c694;
   --accent-contrast: #faf9f6;
+  --btn-hover-from: #8b6636;
+  --btn-hover-to: #b38d53;
+  --btn-primary-shadow: rgba(154, 117, 66, 0.48);
+  --btn-accent-bg-from: #fbfaf7;
+  --btn-accent-bg-to: #f0e6d2;
+  --btn-accent-text: #1c1917;
+  --btn-accent-hover-from: #e0c694;
+  --btn-accent-hover-to: #b58d52;
+  --btn-accent-hover-text: #14110e;
+  --btn-accent-shadow: rgba(224, 198, 148, 0.42);
+  --obsidian-glow: rgba(154, 117, 66, 0.18);
+  --obsidian-glow-secondary: rgba(224, 198, 148, 0.08);
+  --spotlight-color: rgba(154, 117, 66, 0.14);
+  --spotlight-rim: rgba(215, 186, 131, 0.35);
+  --logo-accent-start: #d7ba83;
+  --logo-accent-mid: #9a7542;
+  --logo-accent-end: #7a5a2f;
+  --region-pill-to: #e7d3ad;
   --font-display: "Cormorant Garamond", serif;
   --font-body: "DM Sans", sans-serif;
   --radius-card: 1.125rem;
@@ -93,12 +112,12 @@ video {
 .liquid-glass-dark {
   background: linear-gradient(
     135deg,
-    rgba(22, 19, 17, 0.68) 0%,
-    rgba(32, 27, 23, 0.48) 100%
+    color-mix(in srgb, var(--bg-obsidian) 78%, transparent) 0%,
+    color-mix(in srgb, var(--bg-obsidian-surface) 60%, transparent) 100%
   );
   backdrop-filter: blur(20px) saturate(145%);
   -webkit-backdrop-filter: blur(20px) saturate(145%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
     inset 0 -1px 0 rgba(255, 255, 255, 0.04),
@@ -108,15 +127,15 @@ video {
 .liquid-glass-light {
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.9) 0%,
-    rgba(250, 249, 246, 0.8) 100%
+    rgba(255, 255, 255, 0.92) 0%,
+    color-mix(in srgb, var(--bg-canvas) 82%, white) 100%
   );
   backdrop-filter: blur(20px) saturate(140%);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid rgba(28, 25, 23, 0.1);
+  border: 1px solid var(--border-hairline);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 24px 56px -26px rgba(28, 25, 23, 0.22);
+    0 24px 56px -26px color-mix(in srgb, var(--text-primary) 26%, transparent);
 }
 
 .dark .liquid-glass-light {
@@ -191,14 +210,14 @@ video {
   color: var(--accent-contrast);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 10px 26px -14px rgba(28, 25, 23, 0.55);
+    0 10px 26px -14px color-mix(in srgb, var(--accent-primary) 65%, black);
 }
 
 .btn-pill-primary::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(120deg, #8b6636 0%, #b38d53 100%);
+  background: linear-gradient(120deg, var(--btn-hover-from) 0%, var(--btn-hover-to) 100%);
   transform: translateY(102%);
   transition: transform 0.42s var(--ease-cinematic);
   z-index: -1;
@@ -225,7 +244,7 @@ video {
   color: #ffffff;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 14px 32px -12px rgba(154, 117, 66, 0.48);
+    0 14px 32px -12px var(--btn-primary-shadow);
 }
 
 .btn-pill-primary:hover::before {
@@ -293,7 +312,7 @@ video {
 .btn-pill-glass:hover {
   transform: translateY(-1.5px);
   background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(224, 198, 148, 0.65);
+  border-color: color-mix(in srgb, var(--accent-gold-soft) 72%, transparent);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
     0 14px 34px -16px rgba(0, 0, 0, 0.6);
@@ -303,10 +322,10 @@ video {
   transform: translateX(135%);
 }
 
-/* Champagne bronze / ivory accent pill for hero focus */
+/* Primary hero focus accent pill (theme-aware) */
 .btn-pill-accent {
-  background: linear-gradient(135deg, #fbfaf7 0%, #f0e6d2 100%);
-  color: #1c1917;
+  background: linear-gradient(135deg, var(--btn-accent-bg-from) 0%, var(--btn-accent-bg-to) 100%);
+  color: var(--btn-accent-text);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     0 14px 34px -14px rgba(0, 0, 0, 0.55);
@@ -316,7 +335,7 @@ video {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, #e0c694 0%, #b58d52 100%);
+  background: linear-gradient(135deg, var(--btn-accent-hover-from) 0%, var(--btn-accent-hover-to) 100%);
   transform: translateY(102%);
   transition: transform 0.42s var(--ease-cinematic);
   z-index: -1;
@@ -339,8 +358,8 @@ video {
 
 .btn-pill-accent:hover {
   transform: translateY(-1.5px);
-  color: #14110e;
-  box-shadow: 0 18px 38px -14px rgba(224, 198, 148, 0.42);
+  color: var(--btn-accent-hover-text);
+  box-shadow: 0 18px 38px -14px var(--btn-accent-shadow);
 }
 
 .btn-pill-accent:hover::before {
@@ -371,19 +390,19 @@ a:hover > .btn-arrow-disc {
 }
 
 .btn-pill-accent .btn-arrow-disc {
-  background: rgba(28, 25, 23, 0.1);
+  background: color-mix(in srgb, var(--btn-accent-text) 12%, transparent);
 }
 
 .btn-pill-accent:hover .btn-arrow-disc {
-  background: rgba(28, 25, 23, 0.18);
+  background: color-mix(in srgb, var(--btn-accent-hover-text) 20%, transparent);
 }
 
 .btn-pill-secondary .btn-arrow-disc {
-  background: rgba(28, 25, 23, 0.07);
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
 }
 
 .btn-pill-secondary:hover .btn-arrow-disc {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.22);
 }
 
 /* Specular light sheen helper */
@@ -490,6 +509,43 @@ input[type="range"].range-editorial::-moz-range-thumb {
   box-shadow: 0 4px 14px -2px rgba(28, 25, 23, 0.45);
   cursor: pointer;
   transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
+}
+
+/* Subtle signature RE/MAX Prospera top tricolor ribbon when theme is active */
+[data-theme="remax_prospera"] header.sticky::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    #6b0000 0%,
+    #e11b22 30%,
+    #f8f7f4 46%,
+    #f8f7f4 54%,
+    #0044ff 72%,
+    #031b44 100%
+  );
+}
+
+[data-theme="remax_prospera"] .remax-pill-border {
+  border-color: rgba(3, 27, 68, 0.16);
+}
+
+.brand-remax-pin {
+  display: none;
+}
+
+.brand-gl-monogram {
+  display: block;
+}
+
+[data-theme="remax_prospera"] .brand-remax-pin {
+  display: block;
+}
+
+[data-theme="remax_prospera"] .brand-gl-monogram {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

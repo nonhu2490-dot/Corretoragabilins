@@ -19,6 +19,8 @@ import {
   Lock,
   EyeOff,
   RefreshCw,
+  Check,
+  Palette,
 } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
 import {
@@ -44,7 +46,11 @@ import {
   analyzeLaunchPhotosWithAI,
   generateLandingCopyWithAI,
 } from '../lib/apiService';
-import { THEME_PRESETS, applyTenantTheme } from '../lib/themes';
+import {
+  THEME_PRESETS,
+  SELECTABLE_THEME_IDS,
+  applyTenantTheme,
+} from '../lib/themes';
 import { updatePageSeo } from '../lib/seo';
 import { BrandLogo } from '../components/BrandLogo';
 import {
@@ -130,6 +136,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     reloadAuthUser,
     logout,
     refreshPublicData,
+    setTenantConfigLocal,
     setHasAnyRealLaunch,
   } = useAppContext();
 
@@ -137,6 +144,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   const [loginPassword, setLoginPassword] = useState('');
   const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
+  const [loginErrorCode, setLoginErrorCode] = useState<string | null>(null);
   const [loggingIn, setLoggingIn] = useState(false);
   const [reloadingVerification, setReloadingVerification] = useState(false);
 
@@ -187,6 +195,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   // Settings State
   const [settingsDraft, setSettingsDraft] = useState<TenantConfig>(tenantConfig);
   const [savingSettings, setSavingSettings] = useState(false);
+  const [savingTheme, setSavingTheme] = useState(false);
 
   useEffect(() => {
     updatePageSeo({
@@ -604,13 +613,41 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     }
   };
 
+  const handleApplyThemeNow = async (presetId?: ThemePresetId) => {
+    if (!user) return;
+    const chosenId = presetId || settingsDraft.themePreset;
+    const nextDraft: TenantConfig = {
+      ...settingsDraft,
+      themePreset: chosenId,
+      accentColor: '',
+      primaryColor: '',
+      backgroundColor: '',
+      fontDisplay: '',
+      fontBody: '',
+    };
+    setSettingsDraft(nextDraft);
+    applyTenantTheme(nextDraft);
+    setSavingTheme(true);
+    try {
+      await saveTenantConfig(tenantId, user.uid, nextDraft);
+      setTenantConfigLocal(nextDraft);
+      await refreshPublicData();
+      const label = THEME_PRESETS[chosenId]?.name || chosenId;
+      notify('ok', `${label} salvo e aplicado em todo o site público!`);
+    } catch (err) {
+      notify('err', err instanceof Error ? err.message : 'Erro ao salvar tema.');
+    } finally {
+      setSavingTheme(false);
+    }
+  };
+
   const handleSaveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) return;
     setSavingSettings(true);
     try {
       await saveTenantConfig(tenantId, user.uid, settingsDraft);
-      applyTenantTheme(settingsDraft);
+      setTenantConfigLocal(settingsDraft);
       await refreshPublicData();
       notify('ok', 'Configurações do site e tema salvas com sucesso.');
     } catch (err) {
@@ -647,17 +684,25 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     }
   };
 
+  const extractAuthCode = (err: unknown): string =>
+    typeof err === 'object' && err !== null && 'code' in err
+      ? String((err as { code?: unknown }).code)
+      : '';
+
   const handleEmailLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!loginEmail.trim() || !loginPassword) {
       setLoginError('Informe seu e-mail e sua senha administrativa.');
+      setLoginErrorCode(null);
       return;
     }
     setLoggingIn(true);
     setLoginError(null);
+    setLoginErrorCode(null);
     try {
       await signInWithEmail(loginEmail, loginPassword);
     } catch (err) {
+      setLoginErrorCode(extractAuthCode(err));
       setLoginError(mapAuthError(err));
     } finally {
       setLoggingIn(false);
@@ -667,9 +712,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   const handleGoogleLogin = async () => {
     setLoggingIn(true);
     setLoginError(null);
+    setLoginErrorCode(null);
     try {
       await signInWithGoogle();
     } catch (err) {
+      setLoginErrorCode(extractAuthCode(err));
       setLoginError(mapAuthError(err));
     } finally {
       setLoggingIn(false);
@@ -744,8 +791,32 @@ export const AdminPage: React.FC<AdminPageProps> = ({
           )}
 
           {loginError && (
-            <div className="p-3 text-xs bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300 rounded-[var(--radius-btn)]">
-              {loginError}
+            <div className="p-3.5 text-xs bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300 rounded-2xl space-y-2.5">
+              <p className="font-medium leading-relaxed">{loginError}</p>
+              {(loginErrorCode === 'auth/invalid-credential' ||
+                loginErrorCode === 'auth/wrong-password' ||
+                loginErrorCode === 'auth/user-not-found') && (
+                <div className="pt-2 border-t border-red-500/20 space-y-2 text-[11px] leading-relaxed text-[var(--text-primary)]">
+                  <p>
+                    Se a conta ainda não foi cadastrada (ou a senha foi diferente), adicione ou redefina{' '}
+                    <strong>{loginEmail.trim() || 'admin@x.com'}</strong> uma única vez no Firebase:
+                  </p>
+                  <ol className="list-decimal list-inside space-y-1 text-[var(--text-secondary)]">
+                    <li>Abra a lista de usuários do Firebase Authentication abaixo</li>
+                    <li>Clique em <strong>Add user</strong> (ou edite a senha) para o e-mail desejado</li>
+                    <li>Volte aqui e clique em <strong>Entrar no Painel</strong></li>
+                  </ol>
+                  <a
+                    href="https://console.firebase.google.com/project/gen-lang-client-0246841778/authentication/users"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-primary)] font-medium hover:bg-[var(--bg-subtle)] transition-colors"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Abrir Usuários no Firebase</span>
+                  </a>
+                </div>
+              )}
             </div>
           )}
 
@@ -810,9 +881,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({
               type="button"
               disabled={loggingIn}
               onClick={handleGoogleLogin}
-              className="w-full py-2.5 px-4 text-sm font-medium border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-primary)] rounded-[var(--radius-btn)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer disabled:opacity-60"
+              className="btn-pill-secondary w-full py-2.5 px-4 text-sm font-medium disabled:opacity-60"
             >
-              Entrar com Google
+              Entrar com Google (acesso imediato)
             </button>
             {user && (
               <button
@@ -1989,94 +2060,180 @@ export const AdminPage: React.FC<AdminPageProps> = ({
               </p>
             </div>
 
-            {/* Theme Presets */}
-            <div className="p-6 border border-[var(--border-hairline)] bg-[var(--bg-surface)] rounded-[var(--radius-card)] space-y-4">
-              <h2 className="font-display text-lg font-semibold">Tema do Site</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {Object.values(THEME_PRESETS).map((preset) => (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    onClick={() => {
-                      const next: TenantConfig = {
-                        ...settingsDraft,
-                        themePreset: preset.id as ThemePresetId,
-                        accentColor: '',
-                        primaryColor: '',
-                        backgroundColor: '',
-                      };
-                      setSettingsDraft(next);
-                      applyTenantTheme(next);
-                    }}
-                    className={`p-4 text-left border rounded-[var(--radius-btn)] transition-colors cursor-pointer ${
-                      settingsDraft.themePreset === preset.id
-                        ? 'border-[var(--accent-primary)] ring-1 ring-[var(--accent-primary)]'
-                        : 'border-[var(--border-hairline)]'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-medium text-sm">{preset.name}</span>
-                      <span
-                        className="w-4 h-4 rounded-full border border-black/15 shrink-0"
-                        style={{ backgroundColor: preset.accentPrimary }}
-                      />
-                    </div>
-                    <p className="text-xs text-[var(--text-secondary)] mt-1">
-                      {preset.description}
-                    </p>
-                  </button>
-                ))}
+            {/* Theme Presets (2 selectable full-site themes) */}
+            <div className="p-5 sm:p-6 border border-[var(--border-hairline)] bg-[var(--bg-surface)] rounded-[var(--radius-card)] space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="space-y-1">
+                  <div className="inline-flex items-center gap-2 text-xs font-medium text-[var(--accent-secondary)]">
+                    <Palette className="w-3.5 h-3.5" />
+                    <span>Paleta Completa do Site</span>
+                  </div>
+                  <h2 className="font-display text-xl sm:text-2xl font-semibold">
+                    Tema do Site
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
+                    Escolha entre o Tema Atual ou o Tema RE/MAX Prospera. Ao salvar, a paleta muda imediatamente para todos os visitantes.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  disabled={savingTheme}
+                  onClick={() => handleApplyThemeNow()}
+                  className="btn-pill-primary px-5 py-2.5 text-xs sm:text-sm font-medium shrink-0 disabled:opacity-60"
+                >
+                  <Check className="w-4 h-4 shrink-0" />
+                  <span>{savingTheme ? 'Aplicando tema...' : 'Aplicar Tema no Site'}</span>
+                </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-[var(--border-hairline)]">
-                <div>
-                  <label className="block text-xs text-[var(--text-secondary)] mb-1">
-                    Cor de destaque (opcional)
-                  </label>
-                  <input
-                    type="text"
-                    value={settingsDraft.accentColor || ''}
-                    onChange={(e) =>
-                      setSettingsDraft((p) => ({ ...p, accentColor: e.target.value }))
-                    }
-                    placeholder="#14532D"
-                    className="w-full px-3 py-2 text-sm font-mono-num bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-[var(--radius-btn)]"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs text-[var(--text-secondary)] mb-1">
-                    Tipografia de títulos
-                  </label>
-                  <select
-                    value={settingsDraft.fontDisplay || ''}
-                    onChange={(e) =>
-                      setSettingsDraft((p) => ({ ...p, fontDisplay: e.target.value }))
-                    }
-                    className="w-full px-3 py-2 text-sm bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-[var(--radius-btn)]"
-                  >
-                    <option value="">Padrão do tema</option>
-                    <option value='"Plus Jakarta Sans", sans-serif'>Plus Jakarta Sans</option>
-                    <option value='"Cormorant Garamond", serif'>Cormorant Garamond</option>
-                    <option value='"DM Sans", sans-serif'>DM Sans</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs text-[var(--text-secondary)] mb-1">
-                    Tipografia de texto
-                  </label>
-                  <select
-                    value={settingsDraft.fontBody || ''}
-                    onChange={(e) =>
-                      setSettingsDraft((p) => ({ ...p, fontBody: e.target.value }))
-                    }
-                    className="w-full px-3 py-2 text-sm bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-[var(--radius-btn)]"
-                  >
-                    <option value="">Padrão do tema</option>
-                    <option value='"DM Sans", sans-serif'>DM Sans</option>
-                    <option value='"Plus Jakarta Sans", sans-serif'>Plus Jakarta Sans</option>
-                  </select>
-                </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {SELECTABLE_THEME_IDS.map((themeId) => {
+                  const preset = THEME_PRESETS[themeId];
+                  const isSelected = settingsDraft.themePreset === preset.id;
+                  const isLive = tenantConfig.themePreset === preset.id;
+
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      onClick={() => {
+                        const next: TenantConfig = {
+                          ...settingsDraft,
+                          themePreset: preset.id,
+                          accentColor: '',
+                          primaryColor: '',
+                          backgroundColor: '',
+                          fontDisplay: '',
+                          fontBody: '',
+                        };
+                        setSettingsDraft(next);
+                        applyTenantTheme(next);
+                      }}
+                      className={`group text-left rounded-2xl border-2 transition-all overflow-hidden cursor-pointer flex flex-col ${
+                        isSelected
+                          ? 'border-[var(--accent-primary)] ring-2 ring-[var(--accent-secondary)]/35 shadow-md'
+                          : 'border-[var(--border-hairline)] hover:border-[var(--text-secondary)]/45'
+                      }`}
+                    >
+                      {/* Miniature Visual Palette Preview Header */}
+                      {preset.id === 'remax_prospera' ? (
+                        <div className="relative w-full h-28 bg-[#F8F7F4] border-b border-[#031B44]/10 flex flex-col justify-between overflow-hidden">
+                          <div
+                            aria-hidden="true"
+                            className="h-1.5 w-full shrink-0"
+                            style={{
+                              background:
+                                'linear-gradient(90deg, #6B0000 0%, #E11B22 32%, #F8F7F4 48%, #F8F7F4 52%, #0044FF 68%, #031B44 100%)',
+                            }}
+                          />
+                          <div className="flex-1 px-5 flex items-center justify-between gap-4">
+                            <img
+                              src="/assets/aistudio/image_597281c4.png"
+                              alt="RE/MAX Prospera"
+                              className="h-14 w-auto object-contain max-w-[68%]"
+                            />
+                            <div className="flex flex-col items-end gap-1.5 shrink-0">
+                              <span className="h-2.5 w-14 rounded-full bg-[#031B44]" />
+                              <span className="h-2 w-10 rounded-full bg-[#E11B22]" />
+                              <span className="h-2 w-12 rounded-full bg-[#0044FF]" />
+                            </div>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="relative w-full h-28 bg-[#FAF9F6] border-b border-[#1C1917]/10 flex flex-col justify-between overflow-hidden">
+                          <div
+                            aria-hidden="true"
+                            className="h-1.5 w-full shrink-0"
+                            style={{
+                              background:
+                                'linear-gradient(90deg, #1C1917 0%, #9A7542 60%, #E0C694 100%)',
+                            }}
+                          />
+                          <div className="flex-1 px-5 flex items-center justify-between gap-4">
+                            <div className="space-y-1">
+                              <div className="font-['Cormorant_Garamond',serif] text-2xl font-semibold text-[#1C1917] leading-none">
+                                Editorial
+                              </div>
+                              <div className="text-[10px] tracking-[0.16em] uppercase text-[#9A7542]">
+                                Alabastro &amp; Bronze
+                              </div>
+                            </div>
+                            <div className="flex flex-col items-end gap-1.5 shrink-0">
+                              <span className="h-2.5 w-14 rounded-full bg-[#1C1917]" />
+                              <span className="h-2 w-10 rounded-full bg-[#9A7542]" />
+                              <span className="h-2 w-12 rounded-full bg-[#E0C694]" />
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Theme Card Body */}
+                      <div className="p-4 sm:p-5 bg-[var(--bg-canvas)] flex-1 flex flex-col justify-between gap-4 w-full">
+                        <div className="space-y-1.5">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="font-display text-lg font-semibold text-[var(--text-primary)]">
+                              {preset.name}
+                            </span>
+                            <span
+                              className={`text-[10px] font-semibold uppercase tracking-[0.06em] px-2.5 py-0.5 rounded-full ${
+                                isLive
+                                  ? 'bg-emerald-600 text-white'
+                                  : isSelected
+                                    ? 'bg-[var(--accent-primary)] text-[var(--accent-contrast)]'
+                                    : 'bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
+                              }`}
+                            >
+                              {isLive
+                                ? 'Ativo no Site'
+                                : isSelected
+                                  ? 'Prévia Ativa'
+                                  : preset.badge || 'Disponível'}
+                            </span>
+                          </div>
+                          <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                            {preset.description}
+                          </p>
+                        </div>
+
+                        <div className="flex items-center justify-between gap-3 pt-2 border-t border-[var(--border-hairline)]">
+                          <div className="flex items-center gap-1.5">
+                            {preset.swatches.map((hex) => (
+                              <span
+                                key={hex}
+                                title={hex}
+                                className="w-5 h-5 rounded-full border border-black/15 shadow-xs"
+                                style={{ backgroundColor: hex }}
+                              />
+                            ))}
+                          </div>
+                          <span className="text-[11px] font-mono-num text-[var(--text-secondary)]">
+                            {isSelected ? 'Clique em Aplicar' : 'Visualizar prévia'}
+                          </span>
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
+
+              {settingsDraft.themePreset !== tenantConfig.themePreset && (
+                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-xs text-[var(--text-primary)]">
+                  <span>
+                    Você está visualizando uma prévia de{' '}
+                    <strong>{THEME_PRESETS[settingsDraft.themePreset]?.name}</strong>. Clique em{' '}
+                    <strong>Aplicar Tema no Site</strong> para publicar no site ao vivo.
+                  </span>
+                  <button
+                    type="button"
+                    disabled={savingTheme}
+                    onClick={() => handleApplyThemeNow()}
+                    className="btn-pill-primary px-4 py-1.5 text-xs font-medium"
+                  >
+                    {savingTheme ? 'Salvando...' : 'Salvar agora'}
+                  </button>
+                </div>
+              )}
             </div>
 
             {/* Broker Profile */}

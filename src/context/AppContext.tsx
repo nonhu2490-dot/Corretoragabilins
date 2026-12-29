@@ -22,7 +22,11 @@ import {
   fetchPublishedTestimonials,
 } from '../lib/firestoreService';
 import { buildDemoLaunches } from '../data/demoLaunches';
-import { applyTenantTheme } from '../lib/themes';
+import {
+  applyTenantTheme,
+  applyInitialThemeHint,
+  persistThemeHint,
+} from '../lib/themes';
 
 interface AppContextValue {
   tenantId: string;
@@ -42,6 +46,7 @@ interface AppContextValue {
   reloadAuthUser: () => Promise<void>;
   logout: () => Promise<void>;
   refreshPublicData: () => Promise<void>;
+  setTenantConfigLocal: (cfg: TenantConfig) => void;
   setTenantId: (id: string) => void;
 }
 
@@ -96,6 +101,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setTenantConfig(cfg);
         setIsTenantPersisted(true);
         applyTenantTheme(cfg);
+        persistThemeHint(cfg.themePreset);
       } else {
         const fallback = { ...DEFAULT_TENANT_FALLBACK, tenantId: targetTenantId };
         setTenantConfig(fallback);
@@ -111,6 +117,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   useEffect(() => {
+    applyInitialThemeHint();
     setHasAnyRealLaunch(false);
     testConnection();
     loadPublicData(tenantId);
@@ -133,6 +140,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           setTenantConfig(ensured);
           setIsTenantPersisted(true);
           applyTenantTheme(ensured);
+          persistThemeHint(ensured.themePreset);
         } catch {
           // Handled inside handleFirestoreError
         }
@@ -194,9 +202,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       email.trim().toLowerCase(),
       password,
     );
+    await cred.user.getIdToken(false);
     setUser(cred.user);
     setAuthReady(true);
-    void syncVerifiedAdminTenant(cred.user);
+    await syncVerifiedAdminTenant(cred.user);
   };
 
   const reloadAuthUser = async () => {
@@ -216,6 +225,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const refreshPublicData = async () => {
     await loadPublicData(tenantId);
   };
+
+  const setTenantConfigLocal = useCallback((cfg: TenantConfig) => {
+    setTenantConfig(cfg);
+    setIsTenantPersisted(true);
+    applyTenantTheme(cfg);
+    persistThemeHint(cfg.themePreset);
+  }, []);
 
   return (
     <AppContext.Provider
@@ -237,6 +253,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         reloadAuthUser,
         logout,
         refreshPublicData,
+        setTenantConfigLocal,
         setTenantId,
       }}
     >

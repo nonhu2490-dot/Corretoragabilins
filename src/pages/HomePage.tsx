@@ -190,7 +190,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   return (
     <div ref={rootRef} className="bg-[var(--bg-canvas)] text-[var(--text-primary)] w-full max-w-full overflow-x-clip">
       {/* 1. Cinematic Twilight Editorial Hero */}
-      <section className="hero-section editorial-grain relative min-h-[88svh] sm:min-h-[92vh] flex items-end overflow-hidden bg-[#110f0e] text-white">
+      <section className="hero-section editorial-grain relative min-h-[88svh] sm:min-h-[92vh] flex items-end overflow-hidden bg-[var(--hero-scrim-base)] text-white">
         <div
           ref={heroParallaxRef}
           className="absolute inset-0 w-full h-full will-change-transform"
@@ -208,19 +208,26 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           aria-hidden="true"
           className="absolute inset-0 opacity-[0.045] pointer-events-none bg-[linear-gradient(to_right,rgba(255,255,255,0.32)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.32)_1px,transparent_1px)] bg-[size:80px_80px]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#110f0e] via-black/48 to-black/26" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(to top, var(--hero-scrim-base) 0%, color-mix(in srgb, var(--hero-scrim-base) 52%, transparent) 52%, rgba(0,0,0,0.26) 100%)',
+          }}
+        />
 
         <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 pb-8 sm:pb-14 space-y-8 sm:space-y-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8 space-y-5 sm:space-y-6 min-w-0">
-              <p className="hero-stagger text-xs sm:text-sm tracking-[0.04em] sm:tracking-[0.06em] text-[#e6cfa3] break-words">
+              <p className="hero-stagger text-xs sm:text-sm tracking-[0.04em] sm:tracking-[0.06em] text-[var(--accent-gold-soft)] break-words">
                 {tenantConfig.brokerName} · {tenantConfig.instagramHandle || '@gabilins.corretora'} · CRECI {tenantConfig.creci || '33381/DF'} · RE/MAX Prospera · Brasília/DF
               </p>
 
               {isCustomDefaultHeroTitle ? (
                 <h1 className="hero-stagger font-display text-[clamp(2.05rem,6.6vw,4.9rem)] font-medium leading-[1.04] tracking-tight headline-balance">
                   Seu imóvel em{' '}
-                  <em className="italic font-normal text-[#e6cfa3]">Brasília e Samambaia</em>{' '}
+                  <em className="italic font-normal text-[var(--accent-gold-soft)]">Brasília e Samambaia</em>{' '}
                   com a força RE/MAX Prospera.
                 </h1>
               ) : (
@@ -282,7 +289,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             {/* Quiet Liquid Glass Editorial Side Note */}
             <div className="hidden lg:flex lg:col-span-4 justify-end hero-stagger">
               <div className="w-full max-w-xs liquid-glass-dark rounded-[1.5rem] p-6 space-y-4">
-                <div className="flex items-center justify-between text-[11px] tracking-[0.12em] uppercase text-[#e6cfa3]">
+                <div className="flex items-center justify-between text-[11px] tracking-[0.12em] uppercase text-[var(--accent-gold-soft)]">
                   <span>RE/MAX Prospera</span>
                   <span className="font-mono-num">Brasília · DF</span>
                 </div>
@@ -628,7 +635,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <section className="reveal-section border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] py-20 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-5 flex flex-col items-center lg:items-start">
-            <ClipReveal className="w-full max-w-[480px] aspect-[1280/1182] rounded-[1.5rem] overflow-hidden bg-[#ebe7df] border border-[var(--border-hairline)] shadow-[0_32px_74px_-34px_rgba(28,25,23,0.36)]">
+            <ClipReveal className="w-full max-w-[480px] aspect-[1280/1182] rounded-[1.5rem] overflow-hidden bg-[var(--bg-subtle)] border border-[var(--border-hairline)] shadow-[0_32px_74px_-34px_rgba(28,25,23,0.36)]">
               <img
                 src={brokerPhotoSrc}
                 alt={`${tenantConfig.brokerName} — Corretora de Imóveis RE/MAX Prospera em Brasília/DF`}

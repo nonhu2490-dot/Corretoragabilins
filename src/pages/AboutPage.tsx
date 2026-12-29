@@ -42,7 +42,7 @@ export const AboutPage: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-14 sm:space-y-16 overflow-x-clip">
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
         <div className="lg:col-span-5 flex justify-center lg:justify-start min-w-0">
-          <ClipReveal className="w-full max-w-[480px] aspect-[1280/1182] rounded-[1.5rem] overflow-hidden bg-[#ebe7df] border border-[var(--border-hairline)] shadow-[0_24px_60px_-30px_rgba(28,25,23,0.34)]">
+          <ClipReveal className="w-full max-w-[480px] aspect-[1280/1182] rounded-[1.5rem] overflow-hidden bg-[var(--bg-subtle)] border border-[var(--border-hairline)] shadow-[0_24px_60px_-30px_rgba(28,25,23,0.34)]">
             <img
               src={brokerPhotoSrc}
               alt={`${tenantConfig.brokerName} — Corretora de Imóveis RE/MAX Prospera em Brasília/DF`}

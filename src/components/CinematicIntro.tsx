@@ -21,6 +21,7 @@ interface DustParticle {
 
 export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) => {
   const { tenantConfig } = useAppContext();
+  const isRemax = tenantConfig.themePreset === 'remax_prospera';
   const rootRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -139,9 +140,15 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
         horizonY,
         Math.max(width, height) * 0.56,
       );
-      bloom.addColorStop(0, 'rgba(229, 186, 108, 0.14)');
-      bloom.addColorStop(0.38, 'rgba(164, 114, 52, 0.06)');
-      bloom.addColorStop(1, 'rgba(7, 8, 11, 0)');
+      bloom.addColorStop(
+        0,
+        isRemax ? 'rgba(0, 68, 255, 0.22)' : 'rgba(229, 186, 108, 0.14)',
+      );
+      bloom.addColorStop(
+        0.38,
+        isRemax ? 'rgba(220, 28, 46, 0.10)' : 'rgba(164, 114, 52, 0.06)',
+      );
+      bloom.addColorStop(1, isRemax ? 'rgba(2, 18, 46, 0)' : 'rgba(7, 8, 11, 0)');
       ctx.fillStyle = bloom;
       ctx.fillRect(0, 0, width, height);
 
@@ -218,7 +225,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
     };
-  }, []);
+  }, [isRemax]);
 
   // Master 6.0-second GSAP cinematic choreography
   useEffect(() => {
@@ -487,7 +494,9 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
       ref={rootRef}
       role="dialog"
       aria-label={`Apresentação cinematográfica ${mainSiteTitle}`}
-      className="fixed inset-0 z-[100] bg-[#07080b] text-white overflow-hidden select-none flex items-center justify-center"
+      className={`fixed inset-0 z-[100] text-white overflow-hidden select-none flex items-center justify-center ${
+        isRemax ? 'bg-[#02122E]' : 'bg-[#07080b]'
+      }`}
     >
       {/* Atmospheric cinema canvas (dust motes, volumetric twilight beams & drafting sparks) */}
       <canvas
@@ -793,9 +802,19 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
         </div>
 
         {/* Hairline horizon accent & unboxed site subtitle */}
-        <div className="intro-divider w-48 sm:w-80 h-px mt-3 sm:mt-4 bg-gradient-to-r from-transparent via-[#e5be73]/75 to-transparent" />
+        <div
+          className={`intro-divider w-48 sm:w-80 h-px mt-3 sm:mt-4 ${
+            isRemax
+              ? 'bg-gradient-to-r from-[#E11B22]/80 via-[#F8F7F4]/90 to-[#0044FF]/85'
+              : 'bg-gradient-to-r from-transparent via-[#e5be73]/75 to-transparent'
+          }`}
+        />
 
-        <p className="intro-subtitle mt-3 sm:mt-4 font-display text-xs sm:text-lg tracking-[0.1em] sm:tracking-[0.18em] text-[#e7dcc7]/90 font-normal break-words max-w-full px-2">
+        <p
+          className={`intro-subtitle mt-3 sm:mt-4 font-display text-xs sm:text-lg tracking-[0.1em] sm:tracking-[0.18em] font-normal break-words max-w-full px-2 ${
+            isRemax ? 'text-[#DCEBFF]/90' : 'text-[#e7dcc7]/90'
+          }`}
+        >
           {subSiteTitle}
         </p>
       </div>

@@ -62,6 +62,15 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
   return (
     <span className={`inline-flex items-center gap-2 sm:gap-2.5 select-none bg-transparent max-w-full min-w-0 ${className}`}>
+      {/* RE/MAX Prospera balloon pin shown automatically when remax_prospera theme is active */}
+      <img
+        src="/assets/aistudio/image_33ac1c4c.png"
+        alt=""
+        aria-hidden="true"
+        style={{ width: iconSize, height: iconSize }}
+        className="brand-remax-pin shrink-0 object-contain rounded-full"
+      />
+
       {/* Interlocking geometric GL architectural monogram (100% transparent SVG) */}
       <svg
         width={iconSize}
@@ -70,7 +79,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="shrink-0"
+        className="brand-gl-monogram shrink-0"
       >
         {/* Hairline framing ticks */}
         <path
@@ -88,7 +97,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           strokeLinejoin="miter"
           className="text-[var(--text-primary)]"
         />
-        {/* Letter L in brushed champagne bronze */}
+        {/* Letter L in theme accent gradient */}
         <path
           d="M39.5 18.5V46.5H54"
           stroke="url(#gl-gold-grad)"
@@ -111,9 +120,9 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
             y2="54"
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0%" stopColor="#D7BA83" />
-            <stop offset="50%" stopColor="#9A7542" />
-            <stop offset="100%" stopColor="#7A5A2F" />
+            <stop offset="0%" style={{ stopColor: 'var(--logo-accent-start)' }} />
+            <stop offset="50%" style={{ stopColor: 'var(--logo-accent-mid)' }} />
+            <stop offset="100%" style={{ stopColor: 'var(--logo-accent-end)' }} />
           </linearGradient>
         </defs>
       </svg>

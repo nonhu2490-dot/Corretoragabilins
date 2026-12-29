@@ -185,7 +185,7 @@ interface SpotlightSurfaceProps extends React.HTMLAttributes<HTMLDivElement> {
 export const SpotlightSurface: React.FC<SpotlightSurfaceProps> = ({
   children,
   className = '',
-  spotlightColor = 'rgba(154, 117, 66, 0.14)',
+  spotlightColor = 'var(--spotlight-color)',
   ...rest
 }) => {
   const divRef = useRef<HTMLDivElement | null>(null);
@@ -221,7 +221,7 @@ export const SpotlightSurface: React.FC<SpotlightSurfaceProps> = ({
         className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300"
         style={{
           opacity,
-          boxShadow: 'inset 0 1px 0 rgba(215, 186, 131, 0.35)',
+          boxShadow: 'inset 0 1px 0 var(--spotlight-rim)',
         }}
       />
       <div className="relative z-10 h-full">{children}</div>
